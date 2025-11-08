@@ -1,6 +1,5 @@
 package org.gurikin.ui
 
-import java.io.File
 import org.gurikin.generator.CodeGenerator
 import org.gurikin.generator.ExcelGenerator
 import org.gurikin.model.DtoModel
@@ -11,7 +10,9 @@ import org.gurikin.model.OpenApiSpec
 import org.gurikin.parser.OpenApiParser
 import tornadofx.Controller
 import tornadofx.information
-import tornadofx.observableList
+import tornadofx.observableListOf
+import java.io.File
+import javafx.scene.control.ChoiceDialog
 
 class MainController : Controller() {
     private val openApiParser = OpenApiParser()
@@ -21,7 +22,7 @@ class MainController : Controller() {
 
     var sourceDto: DtoModel? = null
     var targetDto: DtoModel? = null
-    val currentMappings = observableList<FieldMapping>()
+    val currentMappings = observableListOf<FieldMapping>()
 
     fun loadSourceDto(file: File) {
         try {
@@ -44,10 +45,19 @@ class MainController : Controller() {
         }
     }
 
+    // Тогда метод requestDtoName будет выглядеть так:
     private fun requestDtoName(spec: OpenApiSpec): String {
         val availableDtos = spec.components.schemas.keys.toList()
-        return choose<String>("Выберите DTO", "Доступные DTO", availableDtos)
+        return choose("Выберите DTO", "Доступные DTO", availableDtos)
             ?: throw IllegalArgumentException("DTO не выбрано")
+    }
+
+    // Добавляем в утилитные функции
+    private fun <T> choose(title: String, header: String? = null, items: List<T>): T? {
+        val dialog = ChoiceDialog(items.firstOrNull(), items)
+        dialog.title = title
+        dialog.headerText = header
+        return dialog.showAndWait().orElse(null)
     }
 
     fun addMapping(sourceField: Field, targetField: Field, mappingLogic: String) {

@@ -13,12 +13,12 @@ import tornadofx.borderpane
 import tornadofx.button
 import tornadofx.cellFormat
 import tornadofx.chooseFile
-import tornadofx.column
 import tornadofx.information
 import tornadofx.item
 import tornadofx.label
 import tornadofx.menu
 import tornadofx.menubar
+import tornadofx.readonlyColumn
 import tornadofx.splitpane
 import tornadofx.tableview
 import tornadofx.textarea
@@ -61,7 +61,7 @@ class MainView : View("Генератор мапперов DTO") {
             // Левая панель - целевое DTO
             vbox {
                 label("Целевое DTO (куда маппить)")
-                targetTree = treeview<String> {
+                targetTree = treeview {
                     root = TreeItem("Целевое DTO")
                     cellFormat { text = it }
                 }
@@ -84,7 +84,7 @@ class MainView : View("Генератор мапперов DTO") {
             // Правая панель - исходное DTO
             vbox {
                 label("Исходное DTO (откуда маппить)")
-                sourceTree = treeview<String> {
+                sourceTree = treeview {
                     root = TreeItem("Исходное DTO")
                     cellFormat { text = it }
                 }
@@ -93,10 +93,10 @@ class MainView : View("Генератор мапперов DTO") {
 
         bottom = vbox {
             label("Текущие маппинги")
-            mappingsTable = tableview<FieldMapping> {
-                column("Целевое поле", FieldMapping::targetField)
-                column("Исходное поле", FieldMapping::sourceField)
-                column("Логика", FieldMapping::mappingLogic)
+            mappingsTable = tableview {
+                readonlyColumn("Целевое поле", FieldMapping::targetField)
+                readonlyColumn("Исходное поле", FieldMapping::sourceField)
+                readonlyColumn("Логика", FieldMapping::mappingLogic)
             }
         }
     }
