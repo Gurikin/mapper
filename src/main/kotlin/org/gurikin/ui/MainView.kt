@@ -46,7 +46,7 @@ class MainView : View("Генератор мапперов DTO") {
                     action { controller.saveProject() }
                 }
                 item("Загрузить проект") {
-                    action { controller.loadProject() }
+                    action { loadProject() }
                 }
                 item("Выход") { action { close() } }
             }
@@ -99,6 +99,13 @@ class MainView : View("Генератор мапперов DTO") {
                 readonlyColumn("Логика", FieldMapping::mappingLogic)
             }
         }
+    }
+
+    private fun loadProject() {
+        controller.loadProject()
+        updateSourceTree()
+        updateTargetTree()
+        updateMappingsTable()
     }
 
     private fun loadSourceDto() {

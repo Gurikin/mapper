@@ -42,7 +42,7 @@ class CodeGenerator {
 
     private fun generateNestedMappers(project: MappingProject, outputDir: File) {
         project.fieldMappings.forEach { mapping ->
-            if (mapping.sourceField.isComplex || mapping.targetField.isComplex) {
+            if (mapping.sourceField.complex || mapping.targetField.complex) {
                 val className = "${mapping.targetField.type}From${mapping.sourceField.type}Mapper"
                 val fileContent = """
                     |package ${project.packageName}

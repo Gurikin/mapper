@@ -1,30 +1,40 @@
 package org.gurikin.ui
 
 import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
+import com.fasterxml.jackson.module.kotlin.KotlinModule
+import com.fasterxml.jackson.module.kotlin.readValue
 import javafx.stage.FileChooser
 import org.gurikin.model.DtoModel
+import org.gurikin.model.Field
 import org.gurikin.model.FieldMapping
 import org.gurikin.model.MappingProject
-import org.gurikin.model.SavedMapping
 import org.gurikin.model.SavedProject
 import tornadofx.*
 import java.io.File
 import java.io.FileNotFoundException
 
 class ProjectManager : Controller() {
-    private val yamlMapper = ObjectMapper(YAMLFactory()).registerKotlinModule()
+    private val objectMapper = ObjectMapper().registerModule(KotlinModule.Builder().build())
 
     fun saveProject(sourceDto: DtoModel, targetDto: DtoModel, mappings: List<FieldMapping>) {
         val savedProject = SavedProject(
-            sourceDtoName = sourceDto.name,
-            targetDtoName = targetDto.name,
+            sourceDto = sourceDto,
+            targetDto = targetDto,
             packageName = sourceDto.packageName,
             mappings = mappings.map {
-                SavedMapping(
-                    targetField = "${it.targetField.name}:${it.targetField.type}",
-                    sourceField = "${it.sourceField.name}:${it.sourceField.type}",
+                FieldMapping(
+                    targetField = Field(
+                        name = it.targetField.name,
+                        type = it.targetField.type,
+                        complex = false,
+                        nestedDto = null
+                    ),
+                    sourceField = Field(
+                        name = it.sourceField.name,
+                        type = it.sourceField.type,
+                        complex = false,
+                        nestedDto = null
+                    ),
                     mappingLogic = it.mappingLogic
                 )
             }
@@ -36,11 +46,11 @@ class ProjectManager : Controller() {
 
         chooseFile(
             title = "Сохранить проект",
-            filters = arrayOf(FileChooser.ExtensionFilter("YAML files", "*.yaml")),
+            filters = arrayOf(FileChooser.ExtensionFilter("JSON files", "*.json")),
             initialDirectory = initDir,
             mode = FileChooserMode.Save
-        )?.firstOrNull()?.let { file ->
-            yamlMapper.writeValue(file, savedProject)
+        ).firstOrNull()?.let { file ->
+            objectMapper.writeValue(file, savedProject)
             information("Проект сохранен", "Проект успешно сохранен в ${file.name}")
         }
     }
@@ -53,16 +63,21 @@ class ProjectManager : Controller() {
         }
         return chooseFile(
             title = "Загрузить проект",
-            filters = arrayOf(FileChooser.ExtensionFilter("YAML files", "*.yaml")),
+            filters = arrayOf(FileChooser.ExtensionFilter("JSON files", "*.json")),
             initialDirectory = initDir,
             mode = FileChooserMode.Single
-        )?.firstOrNull()?.let { file ->
+        ).firstOrNull()?.let { file ->
             try {
-                val savedProject = yamlMapper.readValue(file, SavedProject::class.java)
+                val savedProject = objectMapper.readValue<SavedProject>(file)
                 println("File $file loaded successful")
-                // Конвертируем обратно в MappingProject
-                // (здесь нужна дополнительная логика для восстановления полных DtoModel)
-                null // временно возвращаем null
+                val mappingProject = MappingProject(
+                    sourceDto = savedProject.sourceDto,
+                    targetDto = savedProject.targetDto,
+                    fieldMappings = savedProject.mappings,
+                    packageName = "org.gurikin",
+                    projectName = file.nameWithoutExtension
+                )
+                mappingProject
             } catch (e: Exception) {
                 error("Ошибка загрузки", "Не удалось загрузить проект: ${e.message}")
                 null

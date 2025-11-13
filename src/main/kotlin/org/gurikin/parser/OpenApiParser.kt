@@ -34,7 +34,7 @@ class OpenApiParser {
             Field(
                 name = fieldName,
                 type = type,
-                isComplex = isComplex
+                complex = isComplex
             )
         }
 

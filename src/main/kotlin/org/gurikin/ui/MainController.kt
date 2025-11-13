@@ -107,9 +107,9 @@ class MainController : Controller() {
 
     fun loadProject() {
         projectManager.loadProject()?.let { project ->
-            sourceDto = project.sourceDto
-            targetDto = project.targetDto
-            currentMappings.setAll(project.fieldMappings)
+            this.sourceDto = project.sourceDto
+            this.targetDto = project.targetDto
+            this.currentMappings.setAll(project.fieldMappings)
         }
     }
 }
