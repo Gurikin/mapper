@@ -4,5 +4,6 @@ package org.gurikin.model
 data class OpenApiSpec(
     val openapi: String?,
     val info: Map<String, Any>?,
+    val paths: Map<String, Any>?,
     val components: Components
 )

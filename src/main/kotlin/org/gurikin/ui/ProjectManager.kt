@@ -1,20 +1,25 @@
 package org.gurikin.ui
 
+import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.module.kotlin.KotlinModule
 import com.fasterxml.jackson.module.kotlin.readValue
+import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import javafx.stage.FileChooser
 import org.gurikin.model.DtoModel
 import org.gurikin.model.Field
 import org.gurikin.model.FieldMapping
 import org.gurikin.model.MappingProject
 import org.gurikin.model.SavedProject
-import tornadofx.*
+import tornadofx.Controller
+import tornadofx.FileChooserMode
+import tornadofx.chooseFile
+import tornadofx.error
+import tornadofx.information
 import java.io.File
 import java.io.FileNotFoundException
 
 class ProjectManager : Controller() {
-    private val objectMapper = ObjectMapper().registerModule(KotlinModule.Builder().build())
+    private val objectMapper = ObjectMapper().registerKotlinModule()
 
     fun saveProject(sourceDto: DtoModel, targetDto: DtoModel, mappings: List<FieldMapping>) {
         val savedProject = SavedProject(
@@ -50,8 +55,16 @@ class ProjectManager : Controller() {
             initialDirectory = initDir,
             mode = FileChooserMode.Save
         ).firstOrNull()?.let { file ->
-            objectMapper.writeValue(file, savedProject)
-            information("Проект сохранен", "Проект успешно сохранен в ${file.name}")
+            try {
+                val projectString = objectMapper.writeValueAsString(savedProject)
+                file.printWriter(Charsets.UTF_8).use { out ->
+                    out.write(projectString)
+                }
+                information("Проект сохранен", "Проект успешно сохранен в ${file.name}")
+            } catch (e: JsonProcessingException) {
+                System.err.println(e.message)
+                throw e
+            }
         }
     }
 

@@ -3,29 +3,27 @@ package org.gurikin.parser
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
+import io.swagger.v3.oas.models.OpenAPI
+import io.swagger.v3.oas.models.media.Schema
+import io.swagger.v3.parser.OpenAPIV3Parser
 import org.gurikin.model.DtoModel
 import org.gurikin.model.Field
-import org.gurikin.model.OpenApiSpec
-import org.gurikin.model.Property
 import java.io.File
+
 
 class OpenApiParser {
     private val jsonMapper = ObjectMapper().registerKotlinModule()
     private val yamlMapper = ObjectMapper(YAMLFactory()).registerKotlinModule()
 
-    fun parseSpec(file: File): OpenApiSpec {
+    fun parseSpec(file: File): OpenAPI {
         return try {
-            if (file.extension.lowercase() == "json") {
-                jsonMapper.readValue(file, OpenApiSpec::class.java)
-            } else {
-                yamlMapper.readValue(file, OpenApiSpec::class.java)
-            }
+            OpenAPIV3Parser().readLocation(file.toURI().toString(), null, null).openAPI
         } catch (e: Exception) {
             throw RuntimeException("Ошибка парсинга файла ${file.name}: ${e.message}")
         }
     }
 
-    fun convertToDtoModel(spec: OpenApiSpec, dtoName: String): DtoModel {
+    fun convertToDtoModel(spec: OpenAPI, dtoName: String): DtoModel {
         val schema = spec.components.schemas[dtoName]
             ?: throw IllegalArgumentException("DTO $dtoName не найден в спецификации")
 
@@ -41,7 +39,7 @@ class OpenApiParser {
         return DtoModel(name = dtoName, fields = fields)
     }
 
-    private fun resolveType(property: Property): Pair<String, Boolean> {
+    private fun resolveType(property: Schema<Any>): Pair<String, Boolean> {
         return when {
             property.`$ref` != null -> {
                 val typeName = property.`$ref`.split("/").last()

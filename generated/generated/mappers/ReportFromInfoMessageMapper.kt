@@ -7,10 +7,7 @@ import org.springframework.stereotype.Component
 @Mapper(componentModel = "spring")
 @Component
 interface ReportFromInfoMessageMapper : ImmutableMapper<InfoMessage, Report> {
-
-    @Mapping(
-        target = "Report",
-        source = "InfoMessage"
-    )
+    @Mapping(target = "name", source = "nest")
+    @Mapping(target = "id", source = "code")
     override fun map(source: InfoMessage?): Report?
 }
