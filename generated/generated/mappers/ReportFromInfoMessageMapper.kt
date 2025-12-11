@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component
 @Component
 interface ReportFromInfoMessageMapper : ImmutableMapper<InfoMessage, Report> {
     @Mapping(target = "id", source = "code")
-    // Дополнительная логика получения name из NestedMessageDto
+    // Дополнительная логика маппинга nest->name
     @Mapping(target = "name", source = "nest")
     override fun map(source: InfoMessage?): Report?
 }

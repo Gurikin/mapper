@@ -28,8 +28,8 @@ import tornadofx.vbox
 class MainView : View("Генератор мапперов DTO") {
     private val controller: MainController by inject()
 
-    private lateinit var sourceTree: TreeView<String>
-    private lateinit var targetTree: TreeView<String>
+    private lateinit var sourceTree: TreeView<Field>
+    private lateinit var targetTree: TreeView<Field>
     private lateinit var mappingLogicText: TextArea
     private lateinit var mappingsTable: TableView<FieldMapping>
 
@@ -62,8 +62,10 @@ class MainView : View("Генератор мапперов DTO") {
             vbox {
                 label("Целевое DTO (куда маппить)")
                 targetTree = treeview {
-                    root = TreeItem("Целевое DTO")
-                    cellFormat { text = it }
+                    root = TreeItem(Field("Целевое DTO", "", false))
+                    cellFormat {
+                        text = "${it.name}: ${it.type}"
+                    }
                 }
             }
 
@@ -85,8 +87,10 @@ class MainView : View("Генератор мапперов DTO") {
             vbox {
                 label("Исходное DTO (откуда маппить)")
                 sourceTree = treeview {
-                    root = TreeItem("Исходное DTO")
-                    cellFormat { text = it }
+                    root = TreeItem(Field("Исходное DTO", "", false))
+                    cellFormat {
+                        text = "${it.name}: ${it.type}"
+                    }
                 }
             }
         }
@@ -131,7 +135,7 @@ class MainView : View("Генератор мапперов DTO") {
     private fun updateSourceTree() {
         sourceTree.root.children.clear()
         controller.sourceDto?.fields?.forEach { field ->
-            val item = TreeItem("${field.name}: ${field.type}")
+            val item = TreeItem(field)
             sourceTree.root.children.add(item)
         }
     }
@@ -139,7 +143,7 @@ class MainView : View("Генератор мапперов DTO") {
     private fun updateTargetTree() {
         targetTree.root.children.clear()
         controller.targetDto?.fields?.forEach { field ->
-            val item = TreeItem("${field.name}: ${field.type}")
+            val item = TreeItem(field)
             targetTree.root.children.add(item)
         }
     }
@@ -149,9 +153,16 @@ class MainView : View("Генератор мапперов DTO") {
         val targetSelection = targetTree.selectionModel.selectedItem
 
         if (sourceSelection != null && targetSelection != null) {
-            val sourceField = extractFieldFromTreeItem(sourceSelection)
-            val targetField = extractFieldFromTreeItem(targetSelection)
+            // Берем напрямую объекты Field из TreeItem
+            val sourceField = sourceSelection.value
+            val targetField = targetSelection.value
             val mappingLogic = mappingLogicText.text
+
+            // Проверяем, что это не заголовки
+            if (sourceField.name == "Исходное DTO" || targetField.name == "Целевое DTO") {
+                information("Выберите конкретные поля DTO, а не заголовки")
+                return
+            }
 
             controller.addMapping(sourceField, targetField, mappingLogic)
             updateMappingsTable()
@@ -159,15 +170,6 @@ class MainView : View("Генератор мапперов DTO") {
         } else {
             information("Выберите поля в обоих деревьях")
         }
-    }
-
-    private fun extractFieldFromTreeItem(item: TreeItem<String>): Field {
-        val text = item.value
-        val parts = text.split(":")
-        return Field(
-            name = parts[0].trim(),
-            type = parts[1].trim()
-        )
     }
 
     private fun updateMappingsTable() {

@@ -31,14 +31,14 @@ class ProjectManager : Controller() {
                     targetField = Field(
                         name = it.targetField.name,
                         type = it.targetField.type,
-                        complex = false,
-                        nestedDto = null
+                        complex = it.targetField.complex,
+                        nestedDto = it.targetField.nestedDto
                     ),
                     sourceField = Field(
                         name = it.sourceField.name,
                         type = it.sourceField.type,
-                        complex = false,
-                        nestedDto = null
+                        complex = it.sourceField.complex,
+                        nestedDto = it.sourceField.nestedDto
                     ),
                     mappingLogic = it.mappingLogic
                 )

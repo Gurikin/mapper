@@ -6,10 +6,10 @@ import org.springframework.stereotype.Component
 
 @Mapper(componentModel = "spring")
 @Component
-interface stringFromNestedMessageDtoMapper :
+interface stringFromNestedMessageDtoMapper : 
     ImmutableMapper<NestedMessageDto, string> {
 
-    // Дополнительная логика получения name из NestedMessageDto
+    // Дополнительная логика маппинга nest->name
     @Mapping(target = "name", source = "nest")
     override fun map(source: NestedMessageDto?): string?
 }
