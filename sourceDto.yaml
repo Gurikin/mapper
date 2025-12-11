@@ -1,3 +1,7 @@
+openapi: 3.0.0
+info:
+  title: ""
+  version: "0.0.1-alpha"
 components:
   schemas:
     Report:
@@ -19,4 +23,12 @@ components:
         code:
           type: integer
         message:
+          type: string
+        nest:
+          $ref: '#/components/schemas/NestedMessageDto'
+    NestedMessageDto:
+      properties:
+        nestedMessageField1:
+          type: integer
+        nestedMessageField2:
           type: string

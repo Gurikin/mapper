@@ -1,30 +1,45 @@
 package org.gurikin.ui
 
+import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
+import com.fasterxml.jackson.module.kotlin.readValue
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import javafx.stage.FileChooser
 import org.gurikin.model.DtoModel
+import org.gurikin.model.Field
 import org.gurikin.model.FieldMapping
 import org.gurikin.model.MappingProject
-import org.gurikin.model.SavedMapping
 import org.gurikin.model.SavedProject
-import tornadofx.*
+import tornadofx.Controller
+import tornadofx.FileChooserMode
+import tornadofx.chooseFile
+import tornadofx.error
+import tornadofx.information
 import java.io.File
 import java.io.FileNotFoundException
 
 class ProjectManager : Controller() {
-    private val yamlMapper = ObjectMapper(YAMLFactory()).registerKotlinModule()
+    private val objectMapper = ObjectMapper().registerKotlinModule()
 
     fun saveProject(sourceDto: DtoModel, targetDto: DtoModel, mappings: List<FieldMapping>) {
         val savedProject = SavedProject(
-            sourceDtoName = sourceDto.name,
-            targetDtoName = targetDto.name,
+            sourceDto = sourceDto,
+            targetDto = targetDto,
             packageName = sourceDto.packageName,
             mappings = mappings.map {
-                SavedMapping(
-                    targetField = "${it.targetField.name}:${it.targetField.type}",
-                    sourceField = "${it.sourceField.name}:${it.sourceField.type}",
+                FieldMapping(
+                    targetField = Field(
+                        name = it.targetField.name,
+                        type = it.targetField.type,
+                        complex = it.targetField.complex,
+                        nestedDto = it.targetField.nestedDto
+                    ),
+                    sourceField = Field(
+                        name = it.sourceField.name,
+                        type = it.sourceField.type,
+                        complex = it.sourceField.complex,
+                        nestedDto = it.sourceField.nestedDto
+                    ),
                     mappingLogic = it.mappingLogic
                 )
             }
@@ -36,12 +51,20 @@ class ProjectManager : Controller() {
 
         chooseFile(
             title = "Сохранить проект",
-            filters = arrayOf(FileChooser.ExtensionFilter("YAML files", "*.yaml")),
+            filters = arrayOf(FileChooser.ExtensionFilter("JSON files", "*.json")),
             initialDirectory = initDir,
             mode = FileChooserMode.Save
-        )?.firstOrNull()?.let { file ->
-            yamlMapper.writeValue(file, savedProject)
-            information("Проект сохранен", "Проект успешно сохранен в ${file.name}")
+        ).firstOrNull()?.let { file ->
+            try {
+                val projectString = objectMapper.writeValueAsString(savedProject)
+                file.printWriter(Charsets.UTF_8).use { out ->
+                    out.write(projectString)
+                }
+                information("Проект сохранен", "Проект успешно сохранен в ${file.name}")
+            } catch (e: JsonProcessingException) {
+                System.err.println(e.message)
+                throw e
+            }
         }
     }
 
@@ -53,16 +76,21 @@ class ProjectManager : Controller() {
         }
         return chooseFile(
             title = "Загрузить проект",
-            filters = arrayOf(FileChooser.ExtensionFilter("YAML files", "*.yaml")),
+            filters = arrayOf(FileChooser.ExtensionFilter("JSON files", "*.json")),
             initialDirectory = initDir,
             mode = FileChooserMode.Single
-        )?.firstOrNull()?.let { file ->
+        ).firstOrNull()?.let { file ->
             try {
-                val savedProject = yamlMapper.readValue(file, SavedProject::class.java)
+                val savedProject = objectMapper.readValue<SavedProject>(file)
                 println("File $file loaded successful")
-                // Конвертируем обратно в MappingProject
-                // (здесь нужна дополнительная логика для восстановления полных DtoModel)
-                null // временно возвращаем null
+                val mappingProject = MappingProject(
+                    sourceDto = savedProject.sourceDto,
+                    targetDto = savedProject.targetDto,
+                    fieldMappings = savedProject.mappings,
+                    packageName = "org.gurikin",
+                    projectName = file.nameWithoutExtension
+                )
+                mappingProject
             } catch (e: Exception) {
                 error("Ошибка загрузки", "Не удалось загрузить проект: ${e.message}")
                 null

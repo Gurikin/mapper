@@ -1,5 +1,6 @@
 package org.gurikin.ui
 
+import io.swagger.v3.oas.models.OpenAPI
 import org.gurikin.generator.CodeGenerator
 import org.gurikin.generator.ExcelGenerator
 import org.gurikin.model.DtoModel
@@ -46,7 +47,7 @@ class MainController : Controller() {
     }
 
     // Тогда метод requestDtoName будет выглядеть так:
-    private fun requestDtoName(spec: OpenApiSpec): String {
+    private fun requestDtoName(spec: OpenAPI): String {
         val availableDtos = spec.components.schemas.keys.toList()
         return choose("Выберите DTO", "Доступные DTO", availableDtos)
             ?: throw IllegalArgumentException("DTO не выбрано")
@@ -107,9 +108,9 @@ class MainController : Controller() {
 
     fun loadProject() {
         projectManager.loadProject()?.let { project ->
-            sourceDto = project.sourceDto
-            targetDto = project.targetDto
-            currentMappings.setAll(project.fieldMappings)
+            this.sourceDto = project.sourceDto
+            this.targetDto = project.targetDto
+            this.currentMappings.setAll(project.fieldMappings)
         }
     }
 }

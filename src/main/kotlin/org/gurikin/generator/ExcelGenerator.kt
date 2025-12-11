@@ -3,6 +3,7 @@ package org.gurikin.generator
 import org.apache.poi.ss.usermodel.WorkbookFactory
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import org.gurikin.model.MappingProject
+import java.io.File
 import java.io.FileOutputStream
 
 class ExcelGenerator {
