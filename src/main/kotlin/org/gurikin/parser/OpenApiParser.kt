@@ -1,8 +1,5 @@
 package org.gurikin.parser
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import io.swagger.v3.oas.models.OpenAPI
 import io.swagger.v3.oas.models.media.Schema
 import io.swagger.v3.parser.OpenAPIV3Parser
@@ -12,9 +9,6 @@ import java.io.File
 
 
 class OpenApiParser {
-    private val jsonMapper = ObjectMapper().registerKotlinModule()
-    private val yamlMapper = ObjectMapper(YAMLFactory()).registerKotlinModule()
-
     fun parseSpec(file: File): OpenAPI {
         return try {
             OpenAPIV3Parser().readLocation(file.toURI().toString(), null, null).openAPI
@@ -46,13 +40,32 @@ class OpenApiParser {
                 typeName to true
             }
 
-            property.type == "array" && property.items?.`$ref` != null -> {
-                val itemType = property.items.`$ref`.split("/").last()
-                "List<$itemType>" to true
+            property.type == "object" -> {
+                // Для inline объекта не можем дать конкретное имя, поэтому возвращаем "Any"
+                "Any" to true
             }
 
-            property.type == "array" -> "List<${property.items?.type ?: "Any"}>" to false
-            else -> property.type to false
+            property.type == "array" -> {
+                val items = property.items
+                when {
+                    items?.`$ref` != null -> {
+                        val itemType = items.`$ref`.split("/").last()
+                        "List<$itemType>" to true
+                    }
+
+                    items?.type == "object" -> {
+                        // Массив inline объектов
+                        "List<Any>" to true
+                    }
+
+                    else -> {
+                        val itemType = items?.type ?: "Any"
+                        "List<$itemType>" to false
+                    }
+                }
+            }
+
+            else -> (property.type ?: "Any") to false
         }
     }
 }
