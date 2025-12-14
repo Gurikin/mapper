@@ -6,6 +6,7 @@ import io.swagger.v3.parser.OpenAPIV3Parser
 import org.gurikin.model.DtoModel
 import org.gurikin.model.Field
 import java.io.File
+import kotlin.collections.component1
 
 
 class OpenApiParser {
@@ -26,7 +27,8 @@ class OpenApiParser {
             Field(
                 name = fieldName,
                 type = type,
-                complex = isComplex
+                complex = isComplex,
+                required = resolveRequired(schema, fieldName)
             )
         }
 
@@ -67,5 +69,12 @@ class OpenApiParser {
 
             else -> (property.type ?: "Any") to false
         }
+    }
+
+    private fun resolveRequired(schema: Schema<Any>, fieldName: String): Boolean? {
+        if (schema.required.isNullOrEmpty()) {
+            return null
+        }
+        return schema.required.contains(fieldName)
     }
 }

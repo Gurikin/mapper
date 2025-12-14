@@ -4,5 +4,6 @@ data class Field(
     val name: String,
     val type: String,
     val complex: Boolean = false,
-    val nestedDto: DtoModel? = null
+    val required: Boolean? = false,
+    val nestedDto: DtoModel? = null,
 )
