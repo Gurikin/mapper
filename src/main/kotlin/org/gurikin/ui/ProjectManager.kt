@@ -29,18 +29,18 @@ class ProjectManager : Controller() {
             mappings = mappings.map {
                 FieldMapping(
                     targetField = Field(
-                        name = it.targetField.name,
-                        type = it.targetField.type,
-                        complex = it.targetField.complex,
-                        required = it.targetField.required,
-                        nestedDto = it.targetField.nestedDto
+                        name = it.targetField!!.name,
+                        type = it.targetField!!.type,
+                        complex = it.targetField!!.complex,
+                        required = it.targetField?.required,
+                        nestedDto = it.targetField?.nestedDto
                     ),
                     sourceField = Field(
-                        name = it.sourceField.name,
-                        type = it.sourceField.type,
-                        complex = it.sourceField.complex,
-                        required = it.sourceField.required,
-                        nestedDto = it.sourceField.nestedDto
+                        name = it.sourceField!!.name,
+                        type = it.sourceField!!.type,
+                        complex = it.sourceField!!.complex,
+                        required = it.sourceField?.required,
+                        nestedDto = it.sourceField?.nestedDto
                     ),
                     mappingLogic = it.mappingLogic
                 )

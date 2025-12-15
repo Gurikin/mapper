@@ -106,7 +106,7 @@
         <artifactId>javafx-maven-plugin</artifactId>
         <version>0.0.8</version>
         <configuration>
-          <mainClass>com.example.MapperGeneratorApp</mainClass>
+          <mainClass>org.gurikin.MapperGeneratorApp</mainClass>
           <options>
             <option>--add-opens=javafx.graphics/javafx.scene=ALL-UNNAMED</option>
             <option>--add-opens=javafx.controls/javafx.scene.control=ALL-UNNAMED</option>

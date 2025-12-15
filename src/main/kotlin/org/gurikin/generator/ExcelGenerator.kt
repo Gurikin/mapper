@@ -20,8 +20,8 @@ class ExcelGenerator {
         // Данные
         project.fieldMappings.forEachIndexed { index, mapping ->
             val row = sheet.createRow(index + 1)
-            row.createCell(0).setCellValue("${mapping.targetField.name}: ${mapping.targetField.type}")
-            row.createCell(1).setCellValue("${mapping.sourceField.name}: ${mapping.sourceField.type}")
+            row.createCell(0).setCellValue("${mapping.targetField?.name}: ${mapping.targetField?.type}")
+            row.createCell(1).setCellValue("${mapping.sourceField?.name}: ${mapping.sourceField?.type}")
             row.createCell(2).setCellValue(mapping.mappingLogic)
         }
 

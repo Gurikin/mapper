@@ -62,7 +62,7 @@ class MainView : View("Генератор мапперов DTO") {
             vbox {
                 label("Целевое DTO (куда маппить)")
                 targetTree = treeview {
-                    root = TreeItem(Field("Целевое DTO", "", false))
+                    root = TreeItem(Field("Целевое DTO", "", "",false))
                     cellFormat {
                         text = "${it.name}: ${it.type}"
                     }
@@ -87,7 +87,7 @@ class MainView : View("Генератор мапперов DTO") {
             vbox {
                 label("Исходное DTO (откуда маппить)")
                 sourceTree = treeview {
-                    root = TreeItem(Field("Исходное DTO", "", false))
+                    root = TreeItem(Field("Исходное DTO", "", "", false))
                     cellFormat {
                         text = "${it.name}: ${it.type}"
                     }

@@ -11,7 +11,7 @@ class CodeGenerator {
         packageDir.mkdirs()
 
         // Генерируем основной маппер
-        val className = "${project.targetDto.name}From${project.sourceDto.name}Mapper"
+        val className = "${project.targetDto?.name}From${project.sourceDto?.name}Mapper"
         val mainMapperContent = generateMainMapper(project)
         File(packageDir, "$className.kt").writeText(mainMapperContent)
 
@@ -20,7 +20,7 @@ class CodeGenerator {
     }
 
     private fun generateMainMapper(project: MappingProject): String {
-        val className = "${project.targetDto.name}From${project.sourceDto.name}Mapper"
+        val className = "${project.targetDto?.name}From${project.sourceDto?.name}Mapper"
         val stringBuilder = StringBuilder()
 
         // Заголовок
@@ -34,7 +34,7 @@ class CodeGenerator {
             |
             |@Mapper(componentModel = "spring")
             |@Component
-            |interface $className : ImmutableMapper<${project.sourceDto.name}, ${project.targetDto.name}> {
+            |interface $className : ImmutableMapper<${project.sourceDto?.name}, ${project.targetDto?.name}> {
             |
             """.trimMargin()
         )
@@ -42,7 +42,7 @@ class CodeGenerator {
         // Аннотации @Mapping для ВСЕХ полей (без дублирования)
         val processedMappings = mutableSetOf<String>()
         project.fieldMappings.forEach { mapping ->
-            val mappingKey = "${mapping.targetField.name}_${mapping.sourceField.name}"
+            val mappingKey = "${mapping.targetField?.name}_${mapping.sourceField?.name}"
             if (!processedMappings.contains(mappingKey)) {
                 // Добавляем аннотацию @Mapping для этого поля
                 if (mapping.mappingLogic.isNotEmpty()) {
@@ -55,7 +55,7 @@ class CodeGenerator {
                 }
                 stringBuilder.append(
                     """
-                    |    @Mapping(target = "${mapping.targetField.name}", source = "${mapping.sourceField.name}")
+                    |    @Mapping(target = "${mapping.targetField?.name}", source = "${mapping.sourceField?.name}")
                     |
                     """.trimMargin()
                 )
@@ -66,7 +66,7 @@ class CodeGenerator {
         // Метод map
         stringBuilder.append(
             """
-            |    override fun map(source: ${project.sourceDto.name}?): ${project.targetDto.name}?
+            |    override fun map(source: ${project.sourceDto?.name}?): ${project.targetDto?.name}?
             |}
             |
             """.trimMargin()
@@ -78,12 +78,12 @@ class CodeGenerator {
     private fun generateComplexFieldMappers(project: MappingProject, packageDir: File) {
         // Определяем, какие поля являются сложными (хотя бы одно из полей complex=true)
         val complexMappings = project.fieldMappings.filter {
-            it.sourceField.complex || it.targetField.complex
+            it.sourceField?.complex!! || it.targetField?.complex!!
         }
 
         complexMappings.forEach { mapping ->
             // Генерируем отдельный маппер для каждой сложной пары
-            val className = "${mapping.targetField.type}From${mapping.sourceField.type}Mapper"
+            val className = "${mapping.targetField?.type}From${mapping.sourceField?.type}Mapper"
             val mapperContent = generateComplexFieldMapper(mapping, project.packageName)
             File(packageDir, "$className.kt").writeText(mapperContent)
         }
@@ -99,12 +99,12 @@ class CodeGenerator {
             |
             |@Mapper(componentModel = "spring")
             |@Component
-            |interface ${mapping.targetField.type}From${mapping.sourceField.type}Mapper : 
-            |    ImmutableMapper<${mapping.sourceField.type}, ${mapping.targetField.type}> {
+            |interface ${mapping.targetField?.type}From${mapping.sourceField?.type}Mapper : 
+            |    ImmutableMapper<${mapping.sourceField?.type}, ${mapping.targetField?.type}> {
             |
             |    ${if (mapping.mappingLogic.isNotEmpty()) "// ${mapping.mappingLogic}" else ""}
-            |    @Mapping(target = "${mapping.targetField.name}", source = "${mapping.sourceField.name}")
-            |    override fun map(source: ${mapping.sourceField.type}?): ${mapping.targetField.type}?
+            |    @Mapping(target = "${mapping.targetField?.name}", source = "${mapping.sourceField?.name}")
+            |    override fun map(source: ${mapping.sourceField?.type}?): ${mapping.targetField?.type}?
             |}
             |
             """.trimMargin()
