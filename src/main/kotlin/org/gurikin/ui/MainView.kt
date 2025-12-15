@@ -10,6 +10,7 @@ import javafx.scene.control.TreeView
 import javafx.stage.FileChooser
 import org.gurikin.model.Field
 import org.gurikin.model.FieldMapping
+import org.w3c.dom.events.EventTarget
 import tornadofx.SmartResize
 import tornadofx.View
 import tornadofx.action
@@ -73,7 +74,31 @@ class MainView : View("Генератор мапперов DTO") {
             // Левая панель - целевое DTO
             vbox {
                 label("Целевое DTO (куда маппить)")
-                targetTree = createTreeView("Целевое DTO")
+                targetTree = treeview {
+                    // Создаем корневой элемент с заголовком
+                    root = TreeItem(Field(name = "Целевое DTO", type = "", complex = false))
+                    root.isExpanded = true
+
+                    // Настраиваем отображение ячеек
+                    cellFormat {
+                        text = if (it.name == "Исходное DTO" || it.name == "Целевое DTO") {
+                            it.name
+                        } else {
+                            "${it.name}: ${it.type}"
+                        }
+                    }
+
+                    // Автоматическое раскрытие сложных полей при загрузке
+                    setOnMouseClicked { event ->
+                        val selectedItem = selectionModel.selectedItem
+                        if (selectedItem != null && selectedItem.value.complex && event.clickCount == 1) {
+                            if (!selectedItem.isExpanded) {
+                                // Загружаем дочерние элементы при первом раскрытии
+                                loadChildrenRecursive(selectedItem)
+                            }
+                        }
+                    }
+                }
             }
 
             // Центральная панель - управление маппингом
@@ -103,7 +128,31 @@ class MainView : View("Генератор мапперов DTO") {
             // Правая панель - исходное DTO
             vbox {
                 label("Исходное DTO (откуда маппить)")
-                sourceTree = createTreeView("Исходное DTO")
+                sourceTree = treeview {
+                    // Создаем корневой элемент с заголовком
+                    root = TreeItem(Field(name = "Исходное DTO", type = "", complex = false))
+                    root.isExpanded = true
+
+                    // Настраиваем отображение ячеек
+                    cellFormat {
+                        text = if (it.name == "Исходное DTO" || it.name == "Целевое DTO") {
+                            it.name
+                        } else {
+                            "${it.name}: ${it.type}"
+                        }
+                    }
+
+                    // Автоматическое раскрытие сложных полей при загрузке
+                    setOnMouseClicked { event ->
+                        val selectedItem = selectionModel.selectedItem
+                        if (selectedItem != null && selectedItem.value.complex && event.clickCount == 1) {
+                            if (!selectedItem.isExpanded) {
+                                // Загружаем дочерние элементы при первом раскрытии
+                                loadChildrenRecursive(selectedItem)
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -113,44 +162,6 @@ class MainView : View("Генератор мапперов DTO") {
         }
     }
 
-    private fun createTreeView(rootName: String): TreeView<Field> {
-        return treeview<Field> {
-            // Создаем корневой элемент с заголовком
-            root = TreeItem(Field(name = rootName, type = "", complex = false))
-            root.isExpanded = true
-
-            // Настраиваем отображение ячеек
-            cellFormat {
-                text = if (it.name == "Исходное DTO" || it.name == "Целевое DTO") {
-                    it.name
-                } else {
-                    "${it.name}: ${it.type}"
-                }
-
-                // Добавляем значок для сложных полей
-                if (it.complex && it.nestedDto != null) {
-                    graphic = if (treeItem.isExpanded) {
-                        Label("▼") // Unicode для открытого состояния
-                    } else {
-                        Label("▶") // Unicode для закрытого состояния
-                    }
-                } else {
-                    graphic = null
-                }
-            }
-
-            // Автоматическое раскрытие сложных полей при загрузке
-            setOnMouseClicked { event ->
-                val selectedItem = selectionModel.selectedItem
-                if (selectedItem != null && selectedItem.value.complex && event.clickCount == 1) {
-                    if (!selectedItem.isExpanded) {
-                        // Загружаем дочерние элементы при первом раскрытии
-                        loadChildrenRecursive(selectedItem)
-                    }
-                }
-            }
-        }
-    }
 
     private fun loadChildrenRecursive(parentItem: TreeItem<Field>) {
         // Если у элемента уже есть дети, просто раскрываем
