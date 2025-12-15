@@ -71,3 +71,14 @@ class Field {
         )
     }
 }
+
+fun Field.copy(): Field {
+    return Field(
+        name = this.name,
+        type = this.type,
+        path = this.path,
+        complex = this.complex,
+        nestedDto = this.nestedDto,
+        required = this.required
+    )
+}

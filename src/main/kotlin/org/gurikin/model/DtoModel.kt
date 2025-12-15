@@ -1,5 +1,6 @@
 package org.gurikin.model
 
+import com.sun.javafx.collections.ObservableListWrapper
 import javafx.beans.property.SimpleBooleanProperty
 import javafx.beans.property.SimpleListProperty
 import javafx.beans.property.SimpleObjectProperty
@@ -33,7 +34,7 @@ class DtoModel {
         parentField: Field? = null
     ) {
         this.name = name
-        this.fields = fields.toMutableList() as ObservableList<Field>
+        this.fields = ObservableListWrapper(fields.toMutableList())
         this.packageName = packageName
         this.isTopLevel = isTopLevel
         this.parentField = parentField

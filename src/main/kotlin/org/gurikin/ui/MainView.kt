@@ -1,5 +1,8 @@
 package org.gurikin.ui
 
+import javafx.beans.property.ReadOnlyStringWrapper
+import javafx.beans.property.SimpleStringProperty
+import javafx.scene.control.Label
 import javafx.scene.control.TableView
 import javafx.scene.control.TextArea
 import javafx.scene.control.TreeItem
@@ -7,21 +10,26 @@ import javafx.scene.control.TreeView
 import javafx.stage.FileChooser
 import org.gurikin.model.Field
 import org.gurikin.model.FieldMapping
+import tornadofx.SmartResize
 import tornadofx.View
 import tornadofx.action
 import tornadofx.borderpane
 import tornadofx.button
 import tornadofx.cellFormat
 import tornadofx.chooseFile
+import tornadofx.column
+import tornadofx.getValue
+import tornadofx.hbox
 import tornadofx.information
 import tornadofx.item
 import tornadofx.label
 import tornadofx.menu
 import tornadofx.menubar
-import tornadofx.readonlyColumn
+import tornadofx.setValue
 import tornadofx.splitpane
 import tornadofx.tableview
 import tornadofx.textarea
+import tornadofx.textfield
 import tornadofx.treeview
 import tornadofx.vbox
 
@@ -32,6 +40,10 @@ class MainView : View("Генератор мапперов DTO") {
     private lateinit var targetTree: TreeView<Field>
     private lateinit var mappingLogicText: TextArea
     private lateinit var mappingsTable: TableView<FieldMapping>
+
+    // Свойство для package name
+    private val packageNameProperty = SimpleStringProperty("generated.mappers")
+    var packageName: String by packageNameProperty
 
     override val root = borderpane {
         top = menubar {
@@ -61,12 +73,7 @@ class MainView : View("Генератор мапперов DTO") {
             // Левая панель - целевое DTO
             vbox {
                 label("Целевое DTO (куда маппить)")
-                targetTree = treeview {
-                    root = TreeItem(Field("Целевое DTO", "", "",false))
-                    cellFormat {
-                        text = "${it.name}: ${it.type}"
-                    }
-                }
+                targetTree = createTreeView("Целевое DTO")
             }
 
             // Центральная панель - управление маппингом
@@ -74,7 +81,17 @@ class MainView : View("Генератор мапперов DTO") {
                 label("Логика маппинга")
                 mappingLogicText = textarea {
                     promptText = "Опишите логику маппинга..."
+                    prefRowCount = 3
                 }
+
+                hbox(spacing = 10) {
+                    label("Package:")
+                    textfield(packageNameProperty) {
+                        promptText = "generated.mappers"
+                        prefWidth = 200.0
+                    }
+                }
+
                 button("Добавить маппинг") {
                     action { addMapping() }
                 }
@@ -86,22 +103,112 @@ class MainView : View("Генератор мапперов DTO") {
             // Правая панель - исходное DTO
             vbox {
                 label("Исходное DTO (откуда маппить)")
-                sourceTree = treeview {
-                    root = TreeItem(Field("Исходное DTO", "", "", false))
-                    cellFormat {
-                        text = "${it.name}: ${it.type}"
-                    }
-                }
+                sourceTree = createTreeView("Исходное DTO")
             }
         }
 
         bottom = vbox {
             label("Текущие маппинги")
-            mappingsTable = tableview {
-                readonlyColumn("Целевое поле", FieldMapping::targetField)
-                readonlyColumn("Исходное поле", FieldMapping::sourceField)
-                readonlyColumn("Логика", FieldMapping::mappingLogic)
+            mappingsTable = createMappingsTable()
+        }
+    }
+
+    private fun createTreeView(rootName: String): TreeView<Field> {
+        return treeview<Field> {
+            // Создаем корневой элемент с заголовком
+            root = TreeItem(Field(name = rootName, type = "", complex = false))
+            root.isExpanded = true
+
+            // Настраиваем отображение ячеек
+            cellFormat {
+                text = if (it.name == "Исходное DTO" || it.name == "Целевое DTO") {
+                    it.name
+                } else {
+                    "${it.name}: ${it.type}"
+                }
+
+                // Добавляем значок для сложных полей
+                if (it.complex && it.nestedDto != null) {
+                    graphic = if (treeItem.isExpanded) {
+                        Label("▼") // Unicode для открытого состояния
+                    } else {
+                        Label("▶") // Unicode для закрытого состояния
+                    }
+                } else {
+                    graphic = null
+                }
             }
+
+            // Автоматическое раскрытие сложных полей при загрузке
+            setOnMouseClicked { event ->
+                val selectedItem = selectionModel.selectedItem
+                if (selectedItem != null && selectedItem.value.complex && event.clickCount == 1) {
+                    if (!selectedItem.isExpanded) {
+                        // Загружаем дочерние элементы при первом раскрытии
+                        loadChildrenRecursive(selectedItem)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun loadChildrenRecursive(parentItem: TreeItem<Field>) {
+        // Если у элемента уже есть дети, просто раскрываем
+        if (parentItem.children.isNotEmpty() && parentItem.children[0].value.name != "Загрузка...") {
+            parentItem.isExpanded = !parentItem.isExpanded
+            return
+        }
+
+        // Очищаем детей (удаляем заглушку "Загрузка...")
+        parentItem.children.clear()
+
+        // Загружаем вложенные поля
+        parentItem.value.nestedDto?.fields?.forEach { nestedField ->
+            val childItem = TreeItem(nestedField)
+            parentItem.children.add(childItem)
+
+            // Если это сложное поле, добавляем заглушку для дальнейшего раскрытия
+            if (nestedField.complex && nestedField.nestedDto != null) {
+                val loadingItem = TreeItem(Field(name = "Загрузка...", type = "", complex = false))
+                childItem.children.add(loadingItem)
+            }
+        }
+
+        parentItem.isExpanded = true
+    }
+
+    private fun createMappingsTable(): TableView<FieldMapping> {
+        return tableview<FieldMapping> {
+            column<FieldMapping, String>("Целевое поле") {
+                ReadOnlyStringWrapper(
+                    it.value.targetField?.let { field ->
+                        val path = if (field.path.isNotEmpty() && field.path != field.name) {
+                            field.path
+                        } else {
+                            field.name
+                        }
+                        "$path: ${field.type}"
+                    } ?: ""
+                )
+            }
+            column<FieldMapping, String>("Исходное поле") {
+                ReadOnlyStringWrapper(
+                    it.value.sourceField?.let { field ->
+                        val path = if (field.path.isNotEmpty() && field.path != field.name) {
+                            field.path
+                        } else {
+                            field.name
+                        }
+                        "$path: ${field.type}"
+                    } ?: ""
+                )
+            }
+            column<FieldMapping, String>("Логика") {
+                ReadOnlyStringWrapper(it.value.mappingLogic)
+            }
+
+            // Автоподбор ширины колонок
+            columnResizePolicy = SmartResize.POLICY
         }
     }
 
@@ -135,17 +242,33 @@ class MainView : View("Генератор мапперов DTO") {
     private fun updateSourceTree() {
         sourceTree.root.children.clear()
         controller.sourceDto?.fields?.forEach { field ->
-            val item = TreeItem(field)
+            val item = createTreeItemRecursive(field)
             sourceTree.root.children.add(item)
         }
+        sourceTree.root.isExpanded = true
+        sourceTree.refresh()
     }
 
     private fun updateTargetTree() {
         targetTree.root.children.clear()
         controller.targetDto?.fields?.forEach { field ->
-            val item = TreeItem(field)
+            val item = createTreeItemRecursive(field)
             targetTree.root.children.add(item)
         }
+        targetTree.root.isExpanded = true
+        targetTree.refresh()
+    }
+
+    private fun createTreeItemRecursive(field: Field): TreeItem<Field> {
+        val item = TreeItem(field.copy())
+
+        // Если поле сложное и имеет вложенный DTO, добавляем заглушку для ленивой загрузки
+        if (field.complex && field.nestedDto != null) {
+            val loadingItem = TreeItem(Field(name = "Загрузка...", type = "", complex = false))
+            item.children.add(loadingItem)
+        }
+
+        return item
     }
 
     private fun addMapping() {
@@ -153,18 +276,32 @@ class MainView : View("Генератор мапперов DTO") {
         val targetSelection = targetTree.selectionModel.selectedItem
 
         if (sourceSelection != null && targetSelection != null) {
-            // Берем напрямую объекты Field из TreeItem
-            val sourceField = sourceSelection.value
-            val targetField = targetSelection.value
-            val mappingLogic = mappingLogicText.text
-
-            // Проверяем, что это не заголовки
-            if (sourceField.name == "Исходное DTO" || targetField.name == "Целевое DTO") {
-                information("Выберите конкретные поля DTO, а не заголовки")
+            // Проверяем, что выбраны не корневые элементы и не заглушки загрузки
+            if (sourceSelection.value.name == "Исходное DTO" ||
+                targetSelection.value.name == "Целевое DTO" ||
+                sourceSelection.value.name == "Загрузка..." ||
+                targetSelection.value.name == "Загрузка..."
+            ) {
+                information("Выберите конкретные поля DTO")
                 return
             }
 
-            controller.addMapping(sourceField, targetField, mappingLogic)
+            // Получаем объекты Field из выбранных элементов
+            val sourceField = sourceSelection.value
+            val targetField = targetSelection.value
+
+            // Получаем полные пути полей
+            val sourcePath = getFieldPath(sourceSelection)
+            val targetPath = getFieldPath(targetSelection)
+
+            // Создаем копии полей с обновленными путями
+            val sourceWithPath = sourceField.copy().also { it.path = sourcePath }
+            val targetWithPath = targetField.copy().also { it.path = targetPath }
+
+            val mappingLogic = mappingLogicText.text
+            val packageName = packageNameProperty.value
+
+            controller.addMapping(sourceWithPath, targetWithPath, mappingLogic, packageName)
             updateMappingsTable()
             mappingLogicText.clear()
         } else {
@@ -172,9 +309,21 @@ class MainView : View("Генератор мапперов DTO") {
         }
     }
 
-    private fun updateMappingsTable() {
-        mappingsTable.items.clear()
-        mappingsTable.items.addAll(controller.currentMappings)
+    private fun getFieldPath(item: TreeItem<Field>): String {
+        val pathSegments = mutableListOf<String>()
+
+        // Собираем путь от текущего элемента до корня (исключая корень с заголовком)
+        var current: TreeItem<Field>? = item
+        while (current != null &&
+            current.value.name != "Исходное DTO" &&
+            current.value.name != "Целевое DTO" &&
+            current.value.name != "Загрузка..."
+        ) {
+            pathSegments.add(0, current.value.name)
+            current = current.parent
+        }
+
+        return pathSegments.joinToString(".")
     }
 
     private fun removeMapping() {
@@ -185,7 +334,24 @@ class MainView : View("Генератор мапперов DTO") {
         }
     }
 
+    private fun updateMappingsTable() {
+        mappingsTable.items.clear()
+        mappingsTable.items.addAll(controller.currentMappings)
+    }
+
     private fun generateMappers() {
+        controller.packageName = packageNameProperty.value
         controller.generateMappers()
     }
+}
+
+fun Field.copy(): Field {
+    return Field(
+        name = this.name,
+        type = this.type,
+        path = this.path,
+        complex = this.complex,
+        nestedDto = this.nestedDto,
+        required = this.required
+    )
 }

@@ -1,5 +1,6 @@
 package org.gurikin.model
 
+import com.sun.javafx.collections.ObservableListWrapper
 import javafx.beans.property.SimpleListProperty
 import javafx.beans.property.SimpleObjectProperty
 import javafx.beans.property.SimpleStringProperty
@@ -32,7 +33,7 @@ class MappingProject {
     ) {
         this.sourceDto = sourceDto?.let { DtoModel(it) }
         this.targetDto = targetDto?.let { DtoModel(it) }
-        this.fieldMappings = fieldMappings.map { FieldMapping(it) }.toMutableList() as ObservableList<FieldMapping>
+        this.fieldMappings = ObservableListWrapper<FieldMapping>(fieldMappings.map { FieldMapping(it) }.toMutableList())
         this.packageName = packageName
         this.projectName = projectName
     }

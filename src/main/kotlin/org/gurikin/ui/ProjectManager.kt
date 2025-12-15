@@ -21,11 +21,11 @@ import java.io.FileNotFoundException
 class ProjectManager : Controller() {
     private val objectMapper = ObjectMapper().registerKotlinModule()
 
-    fun saveProject(sourceDto: DtoModel, targetDto: DtoModel, mappings: List<FieldMapping>) {
+    fun saveProject(sourceDto: DtoModel, targetDto: DtoModel, mappings: List<FieldMapping>, packageName: String) {
         val savedProject = SavedProject(
             sourceDto = sourceDto,
             targetDto = targetDto,
-            packageName = sourceDto.packageName,
+            packageName = packageName,
             mappings = mappings.map {
                 FieldMapping(
                     targetField = Field(
@@ -89,7 +89,7 @@ class ProjectManager : Controller() {
                     sourceDto = savedProject.sourceDto,
                     targetDto = savedProject.targetDto,
                     fieldMappings = savedProject.mappings,
-                    packageName = "org.gurikin",
+                    packageName = savedProject.packageName,
                     projectName = file.nameWithoutExtension
                 )
                 mappingProject
