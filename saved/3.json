@@ -1,888 +1,95 @@
 {
   "mappings": [
     {
-      "sourceFieldProperty": {
-        "value": {
-          "name": "id",
-          "type": "integer",
-          "path": "id",
-          "complex": false,
-          "nestedDto": null,
-          "required": true,
-          "nameProperty": {
-            "value": "id",
-            "bean": null,
-            "name": "",
-            "bound": false,
-            "valueSafe": "id"
-          },
-          "typeProperty": {
-            "value": "integer",
-            "bean": null,
-            "name": "",
-            "bound": false,
-            "valueSafe": "integer"
-          },
-          "complexProperty": {
-            "value": false,
-            "bean": null,
-            "name": "",
-            "bound": false
-          },
-          "nestedDtoProperty": {
-            "value": null,
-            "bean": null,
-            "name": "",
-            "bound": false
-          },
-          "pathProperty": {
-            "value": "id",
-            "bean": null,
-            "name": "",
-            "bound": false,
-            "valueSafe": "id"
-          },
-          "requiredProperty": {
-            "value": true,
-            "bean": null,
-            "name": "",
-            "bound": false
-          },
-          "fullPath": "id"
-        },
-        "bean": null,
-        "name": "",
-        "bound": false
-      },
-      "targetFieldProperty": {
-        "value": {
-          "name": "id",
-          "type": "integer",
-          "path": "id",
-          "complex": false,
-          "nestedDto": null,
-          "required": true,
-          "nameProperty": {
-            "value": "id",
-            "bean": null,
-            "name": "",
-            "bound": false,
-            "valueSafe": "id"
-          },
-          "typeProperty": {
-            "value": "integer",
-            "bean": null,
-            "name": "",
-            "bound": false,
-            "valueSafe": "integer"
-          },
-          "complexProperty": {
-            "value": false,
-            "bean": null,
-            "name": "",
-            "bound": false
-          },
-          "nestedDtoProperty": {
-            "value": null,
-            "bean": null,
-            "name": "",
-            "bound": false
-          },
-          "pathProperty": {
-            "value": "id",
-            "bean": null,
-            "name": "",
-            "bound": false,
-            "valueSafe": "id"
-          },
-          "requiredProperty": {
-            "value": true,
-            "bean": null,
-            "name": "",
-            "bound": false
-          },
-          "fullPath": "id"
-        },
-        "bean": null,
-        "name": "",
-        "bound": false
-      },
-      "mappingLogicProperty": {
-        "value": "",
-        "bean": null,
-        "name": "",
-        "bound": false,
-        "valueSafe": ""
-      },
-      "sourcePathProperty": {
-        "value": "",
-        "bean": null,
-        "name": "",
-        "bound": false,
-        "valueSafe": ""
-      },
-      "targetPathProperty": {
-        "value": "",
-        "bean": null,
-        "name": "",
-        "bound": false,
-        "valueSafe": ""
-      },
       "sourceField": {
         "name": "id",
         "type": "integer",
-        "path": "id",
         "complex": false,
         "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "typeProperty": {
-          "value": "integer",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "integer"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "id"
+        "path": "id",
+        "required": true
       },
       "targetField": {
         "name": "id",
         "type": "integer",
-        "path": "id",
         "complex": false,
         "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "typeProperty": {
-          "value": "integer",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "integer"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "id"
+        "path": "id",
+        "required": true
       },
-      "mappingLogic": "",
-      "sourcePath": "",
-      "targetPath": "",
-      "sourceDisplayName": "id: integer",
-      "targetDisplayName": "id: integer",
-      "isValid": false
+      "mappingLogic": "id mapping",
+      "sourcePath": "id",
+      "targetPath": "id"
+    },
+    {
+      "sourceField": {
+        "name": "name",
+        "type": "string",
+        "complex": false,
+        "nestedDto": null,
+        "path": "name",
+        "required": true
+      },
+      "targetField": {
+        "name": "name",
+        "type": "string",
+        "complex": false,
+        "nestedDto": null,
+        "path": "name",
+        "required": true
+      },
+      "mappingLogic": "alsdkfjalskdjfalksdjfalkjsdf",
+      "sourcePath": "name",
+      "targetPath": "name"
     }
   ],
   "packageName": "generated.mappers",
   "sourceDto": {
-    "nameProperty": {
-      "value": "Report",
-      "bean": null,
-      "name": "",
-      "bound": false,
-      "valueSafe": "Report"
-    },
-    "fieldsProperty": [
-      {
-        "name": "id",
-        "type": "integer",
-        "path": "id",
-        "complex": false,
-        "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "typeProperty": {
-          "value": "integer",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "integer"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "id"
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "path": "name",
-        "complex": false,
-        "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "typeProperty": {
-          "value": "string",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "string"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "name"
-      }
-    ],
-    "packageNameProperty": {
-      "value": "",
-      "bean": null,
-      "name": "",
-      "bound": false,
-      "valueSafe": ""
-    },
-    "isTopLevelProperty": {
-      "value": true,
-      "bean": null,
-      "name": "",
-      "bound": false
-    },
-    "parentFieldProperty": {
-      "value": null,
-      "bean": null,
-      "name": "",
-      "bound": false
-    },
-    "isTopLevel": true,
-    "packageName": "",
-    "allFields": [
-      {
-        "name": "id",
-        "type": "integer",
-        "path": "id",
-        "complex": false,
-        "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "typeProperty": {
-          "value": "integer",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "integer"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "id"
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "path": "name",
-        "complex": false,
-        "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "typeProperty": {
-          "value": "string",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "string"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "name"
-      }
-    ],
-    "parentField": null,
     "name": "Report",
     "fields": [
       {
         "name": "id",
         "type": "integer",
-        "path": "id",
         "complex": false,
         "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "typeProperty": {
-          "value": "integer",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "integer"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "id"
+        "path": "id",
+        "required": true
       },
       {
         "name": "name",
         "type": "string",
-        "path": "name",
         "complex": false,
         "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "typeProperty": {
-          "value": "string",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "string"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "name"
+        "path": "name",
+        "required": true
       }
-    ]
+    ],
+    "packageName": "",
+    "isTopLevel": true,
+    "parentField": null
   },
   "targetDto": {
-    "nameProperty": {
-      "value": "Report",
-      "bean": null,
-      "name": "",
-      "bound": false,
-      "valueSafe": "Report"
-    },
-    "fieldsProperty": [
-      {
-        "name": "id",
-        "type": "integer",
-        "path": "id",
-        "complex": false,
-        "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "typeProperty": {
-          "value": "integer",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "integer"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "id"
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "path": "name",
-        "complex": false,
-        "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "typeProperty": {
-          "value": "string",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "string"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "name"
-      }
-    ],
-    "packageNameProperty": {
-      "value": "",
-      "bean": null,
-      "name": "",
-      "bound": false,
-      "valueSafe": ""
-    },
-    "isTopLevelProperty": {
-      "value": true,
-      "bean": null,
-      "name": "",
-      "bound": false
-    },
-    "parentFieldProperty": {
-      "value": null,
-      "bean": null,
-      "name": "",
-      "bound": false
-    },
-    "isTopLevel": true,
-    "packageName": "",
-    "allFields": [
-      {
-        "name": "id",
-        "type": "integer",
-        "path": "id",
-        "complex": false,
-        "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "typeProperty": {
-          "value": "integer",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "integer"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "id"
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "path": "name",
-        "complex": false,
-        "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "typeProperty": {
-          "value": "string",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "string"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "name"
-      }
-    ],
-    "parentField": null,
     "name": "Report",
     "fields": [
       {
         "name": "id",
         "type": "integer",
-        "path": "id",
         "complex": false,
         "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "typeProperty": {
-          "value": "integer",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "integer"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "id",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "id"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "id"
+        "path": "id",
+        "required": true
       },
       {
         "name": "name",
         "type": "string",
-        "path": "name",
         "complex": false,
         "nestedDto": null,
-        "required": true,
-        "nameProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "typeProperty": {
-          "value": "string",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "string"
-        },
-        "complexProperty": {
-          "value": false,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "nestedDtoProperty": {
-          "value": null,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "pathProperty": {
-          "value": "name",
-          "bean": null,
-          "name": "",
-          "bound": false,
-          "valueSafe": "name"
-        },
-        "requiredProperty": {
-          "value": true,
-          "bean": null,
-          "name": "",
-          "bound": false
-        },
-        "fullPath": "name"
+        "path": "name",
+        "required": true
       }
-    ]
+    ],
+    "packageName": "",
+    "isTopLevel": true,
+    "parentField": null
   }
 }

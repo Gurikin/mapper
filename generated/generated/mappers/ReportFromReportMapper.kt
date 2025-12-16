@@ -6,9 +6,9 @@ import org.springframework.stereotype.Component
 @Mapper(componentModel = "spring")
 @Component
 interface ReportFromReportMapper : ImmutableMapper<Report, Report> {
-    // asdfasdfasdf
+    // id mapping
     @Mapping(target = "id", source = "id")
-    // asdfasdfasdf
+    // alsdkfjalskdjfalksdjfalkjsdf
     @Mapping(target = "name", source = "name")
     override fun map(source: Report?): Report?
 }

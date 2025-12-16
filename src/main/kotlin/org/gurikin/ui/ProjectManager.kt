@@ -6,10 +6,13 @@ import com.fasterxml.jackson.module.kotlin.readValue
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import javafx.stage.FileChooser
 import org.gurikin.model.DtoModel
-import org.gurikin.model.Field
 import org.gurikin.model.FieldMapping
 import org.gurikin.model.MappingProject
 import org.gurikin.model.SavedProject
+import org.gurikin.model.toDtoModel
+import org.gurikin.model.toFieldMapping
+import org.gurikin.model.toSavedDtoModel
+import org.gurikin.model.toSavedFieldMapping
 import tornadofx.Controller
 import tornadofx.FileChooserMode
 import tornadofx.chooseFile
@@ -28,28 +31,30 @@ class ProjectManager : Controller() {
         packageName: String
     ) {
         val savedProject = SavedProject(
-            sourceDto = sourceDto,
-            targetDto = targetDto,
+            sourceDto = sourceDto.toSavedDtoModel(),
+            targetDto = targetDto.toSavedDtoModel(),
             packageName = packageName,
-            mappings = mappings.map {
-                FieldMapping(
-                    targetField = Field(
-                        name = it.targetField.name,
-                        type = it.targetField.type,
-                        complex = it.targetField.complex,
-                        required = it.targetField.required,
-                        nestedDto = it.targetField.nestedDto
-                    ),
-                    sourceField = Field(
-                        name = it.sourceField.name,
-                        type = it.sourceField.type,
-                        complex = it.sourceField.complex,
-                        required = it.sourceField.required,
-                        nestedDto = it.sourceField.nestedDto
-                    ),
-                    mappingLogic = it.mappingLogic
-                )
-            }
+            mappings = mappings.map { it.toSavedFieldMapping() }
+//                SavedFieldMapping(
+//                    targetField = SavedField(
+//                        name = it.targetField.name,
+//                        type = it.targetField.type,
+//                        complex = it.targetField.complex,
+//                        required = it.targetField.required,
+//                        nestedDto = it.targetField.nestedDto
+//                    ),
+//                    sourceField = SavedField(
+//                        name = it.sourceField.name,
+//                        type = it.sourceField.type,
+//                        complex = it.sourceField.complex,
+//                        required = it.sourceField.required,
+//                        nestedDto = it.sourceField.nestedDto
+//                    ),
+//                    mappingLogic = it.mappingLogic,
+//                    sourcePath = it.sourcePath,
+//                    targetPath = it.targetPath
+//                )
+//            }
         )
         val initDir = File(INIT_DIR)
         if (!initDir.exists()) {
@@ -91,9 +96,9 @@ class ProjectManager : Controller() {
                 val savedProject = objectMapper.readValue<SavedProject>(file)
                 println("File $file loaded successful")
                 val mappingProject = MappingProject(
-                    sourceDto = savedProject.sourceDto,
-                    targetDto = savedProject.targetDto,
-                    fieldMappings = savedProject.mappings,
+                    sourceDto = savedProject.sourceDto.toDtoModel(),
+                    targetDto = savedProject.targetDto.toDtoModel(),
+                    fieldMappings = savedProject.mappings.map { it.toFieldMapping() },
                     packageName = savedProject.packageName,
                     projectName = file.nameWithoutExtension
                 )
