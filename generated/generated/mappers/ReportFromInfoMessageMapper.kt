@@ -11,9 +11,8 @@ import org.springframework.stereotype.Component
 )
 @Component
 interface ReportFromInfoMessageMapper : ImmutableMapper<InfoMessage, Report> {
-    @Mapping(target = "name", source = "nest.nestedMessageField2")
-    // Доп маппинг
-    @Mapping(target = "id", source = "nest.nestedMessageField1")
+    // asdfasdfqsalkdfjalskejrflqkwsjdf
     @Mapping(target = "name", source = "nest")
+    @Mapping(target = "id", source = "nest.nestedMessageField1")
     override fun map(source: InfoMessage?): Report?
 }

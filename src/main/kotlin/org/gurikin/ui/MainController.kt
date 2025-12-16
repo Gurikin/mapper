@@ -3,6 +3,7 @@ package org.gurikin.ui
 import io.swagger.v3.oas.models.OpenAPI
 import javafx.beans.property.SimpleStringProperty
 import javafx.collections.FXCollections
+import javafx.collections.ObservableList
 import javafx.scene.control.ChoiceDialog
 import org.gurikin.generator.CodeGenerator
 import org.gurikin.generator.ExcelGenerator
@@ -26,8 +27,8 @@ class MainController : Controller() {
 
     var sourceDto: DtoModel? = null
     var targetDto: DtoModel? = null
-    val currentMappings = FXCollections.observableArrayList<FieldMapping>()
-    val currentMappingModels = FXCollections.observableArrayList<FieldMapping>()
+    val currentMappings: ObservableList<FieldMapping> = FXCollections.observableArrayList()
+    val currentMappingModels: ObservableList<FieldMapping> = FXCollections.observableArrayList()
 
     val packageNameProperty = SimpleStringProperty("generated.mappers")
     var packageName: String by packageNameProperty
@@ -105,8 +106,8 @@ class MainController : Controller() {
     fun updateMappingLogic(mapping: FieldMapping) {
         // Находим и обновляем маппинг в списке
         val index = currentMappings.indexOfFirst {
-            it.sourceField?.getFullPath() == mapping.sourceField?.getFullPath() &&
-                    it.targetField?.getFullPath() == mapping.targetField?.getFullPath()
+            it.sourceField.getFullPath() == mapping.sourceField.getFullPath() &&
+                    it.targetField.getFullPath() == mapping.targetField.getFullPath()
         }
 
         if (index != -1) {
@@ -128,8 +129,8 @@ class MainController : Controller() {
 
         // Создаем проект с учетом packageName
         val project = MappingProject(
-            sourceDto = sourceDto!!,
-            targetDto = targetDto!!,
+            sourceDto = this.sourceDto!!,
+            targetDto = this.targetDto!!,
             fieldMappings = currentMappings.toList(),
             packageName = packageName
         )

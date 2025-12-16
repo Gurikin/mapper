@@ -42,14 +42,6 @@ class Field {
         this.required = required
     }
 
-    constructor(field: Field) : this(
-        name = field.name,
-        type = field.type,
-        complex = field.complex,
-        nestedDto = field.nestedDto?.let { DtoModel(it) },
-        path = field.path
-    )
-
     // Метод для получения полного пути (включая родительские пути)
     fun getFullPath(): String {
         return if (path.contains(".")) {

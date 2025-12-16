@@ -38,8 +38,8 @@ class FieldMapping {
     }
 
     constructor(mapping: FieldMapping) : this(
-        sourceField = Field(mapping.sourceField),
-        targetField = Field(mapping.targetField),
+        sourceField = mapping.sourceField.copy(),
+        targetField = mapping.targetField.copy(),
         mappingLogic = mapping.mappingLogic,
         sourcePath = mapping.sourcePath,
         targetPath = mapping.targetPath

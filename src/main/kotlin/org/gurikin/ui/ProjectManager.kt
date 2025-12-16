@@ -21,7 +21,12 @@ import java.io.FileNotFoundException
 class ProjectManager : Controller() {
     private val objectMapper = ObjectMapper().registerKotlinModule()
 
-    fun saveProject(sourceDto: DtoModel, targetDto: DtoModel, mappings: List<FieldMapping>, packageName: String) {
+    fun saveProject(
+        sourceDto: DtoModel,
+        targetDto: DtoModel,
+        mappings: List<FieldMapping>,
+        packageName: String
+    ) {
         val savedProject = SavedProject(
             sourceDto = sourceDto,
             targetDto = targetDto,
@@ -29,24 +34,24 @@ class ProjectManager : Controller() {
             mappings = mappings.map {
                 FieldMapping(
                     targetField = Field(
-                        name = it.targetField!!.name,
-                        type = it.targetField!!.type,
-                        complex = it.targetField!!.complex,
-                        required = it.targetField?.required,
-                        nestedDto = it.targetField?.nestedDto
+                        name = it.targetField.name,
+                        type = it.targetField.type,
+                        complex = it.targetField.complex,
+                        required = it.targetField.required,
+                        nestedDto = it.targetField.nestedDto
                     ),
                     sourceField = Field(
-                        name = it.sourceField!!.name,
-                        type = it.sourceField!!.type,
-                        complex = it.sourceField!!.complex,
-                        required = it.sourceField?.required,
-                        nestedDto = it.sourceField?.nestedDto
+                        name = it.sourceField.name,
+                        type = it.sourceField.type,
+                        complex = it.sourceField.complex,
+                        required = it.sourceField.required,
+                        nestedDto = it.sourceField.nestedDto
                     ),
                     mappingLogic = it.mappingLogic
                 )
             }
         )
-        val initDir: File = File(INIT_DIR)
+        val initDir = File(INIT_DIR)
         if (!initDir.exists()) {
             initDir.mkdir()
         }
@@ -72,7 +77,7 @@ class ProjectManager : Controller() {
 
 
     fun loadProject(): MappingProject? {
-        val initDir: File = File(INIT_DIR)
+        val initDir = File(INIT_DIR)
         if (!initDir.exists()) {
             throw FileNotFoundException("Путь для загрузки файла не корректный")
         }

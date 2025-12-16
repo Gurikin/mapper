@@ -2,19 +2,17 @@ package org.gurikin.ui
 
 import javafx.beans.property.ReadOnlyStringWrapper
 import javafx.beans.property.SimpleStringProperty
-import javafx.beans.property.StringProperty
-import javafx.event.Event
 import javafx.scene.control.ButtonType
 import javafx.scene.control.Dialog
 import javafx.scene.control.TableView
 import javafx.scene.control.TextArea
 import javafx.scene.control.TreeItem
 import javafx.scene.control.TreeView
-import javafx.scene.layout.HBox
 import javafx.scene.text.FontWeight
 import javafx.stage.FileChooser
 import org.gurikin.model.Field
 import org.gurikin.model.FieldMapping
+import org.gurikin.model.copy
 import tornadofx.SmartResize
 import tornadofx.View
 import tornadofx.action
@@ -25,7 +23,6 @@ import tornadofx.c
 import tornadofx.cellFormat
 import tornadofx.chooseFile
 import tornadofx.column
-import tornadofx.getChildList
 import tornadofx.getValue
 import tornadofx.hbox
 import tornadofx.information
@@ -38,7 +35,6 @@ import tornadofx.setValue
 import tornadofx.splitpane
 import tornadofx.style
 import tornadofx.tableview
-import tornadofx.text
 import tornadofx.textarea
 import tornadofx.textfield
 import tornadofx.treeview
@@ -243,14 +239,14 @@ class MainView : View("Генератор мапперов DTO") {
             mappingsTable = tableview<FieldMapping> {
                 column<FieldMapping, String>("Целевое поле") {
                     ReadOnlyStringWrapper(
-                        it.value.targetField?.let { field ->
+                        it.value.targetField.let { field ->
                             val path = if (field.path.isNotEmpty() && field.path != field.name) {
                                 field.path
                             } else {
                                 field.name
                             }
                             "$path: ${field.type}"
-                        } ?: ""
+                        }
                     )
                 }
                 column<FieldMapping, String>("Исходное поле") {
@@ -304,13 +300,7 @@ class MainView : View("Генератор мапперов DTO") {
         // Загружаем вложенные поля
         parentItem.value.nestedDto?.fields?.forEach { nestedField ->
             // Создаем копию поля (вручную, так как Field не data class)
-            val fieldCopy = Field(
-                name = nestedField.name,
-                type = nestedField.type,
-                complex = nestedField.complex,
-                nestedDto = nestedField.nestedDto,
-                path = nestedField.path
-            )
+            val fieldCopy = nestedField.copy()
 
             val childItem = TreeItem(fieldCopy)
             parentItem.children.add(childItem)
@@ -329,14 +319,14 @@ class MainView : View("Генератор мапперов DTO") {
         return tableview<FieldMapping> {
             column<FieldMapping, String>("Целевое поле") {
                 ReadOnlyStringWrapper(
-                    it.value.targetField?.let { field ->
+                    it.value.targetField.let { field ->
                         val path = if (field.path.isNotEmpty() && field.path != field.name) {
                             field.path
                         } else {
                             field.name
                         }
                         "$path: ${field.type}"
-                    } ?: ""
+                    }
                 )
             }
             column<FieldMapping, String>("Исходное поле") {
@@ -374,7 +364,7 @@ class MainView : View("Генератор мапперов DTO") {
         val dialog = Dialog<ButtonType>().apply {
             title = "Редактирование логики маппинга"
             headerText = "Редактируйте логику маппинга для поля:"
-            contentText = "${mapping.sourceField?.getFullPath()} -> ${mapping.targetField?.getFullPath()}"
+            contentText = "${mapping.sourceField.getFullPath()} -> ${mapping.targetField.getFullPath()}"
 
             dialogPane.buttonTypes.addAll(ButtonType.OK, ButtonType.CANCEL)
 
@@ -449,13 +439,7 @@ class MainView : View("Генератор мапперов DTO") {
 
     private fun createTreeItemRecursive(field: Field): TreeItem<Field> {
         // Создаем копию поля вручную
-        val fieldCopy = Field(
-            name = field.name,
-            type = field.type,
-            complex = field.complex,
-            nestedDto = field.nestedDto,
-            path = field.path
-        )
+        val fieldCopy = field.copy()
 
         val item = TreeItem(fieldCopy)
 
@@ -489,21 +473,9 @@ class MainView : View("Генератор мапперов DTO") {
         val targetPath = getFieldPath(selectedTargetField!!, targetTree)
 
         // Создаем копии полей с обновленными путями
-        val sourceWithPath = Field(
-            name = selectedSourceField!!.name,
-            type = selectedSourceField!!.type,
-            complex = selectedSourceField!!.complex,
-            nestedDto = selectedSourceField!!.nestedDto,
-            path = sourcePath
-        )
+        val sourceWithPath = selectedSourceField!!.copy().also { it.path = sourcePath }
 
-        val targetWithPath = Field(
-            name = selectedTargetField!!.name,
-            type = selectedTargetField!!.type,
-            complex = selectedTargetField!!.complex,
-            nestedDto = selectedTargetField!!.nestedDto,
-            path = targetPath
-        )
+        val targetWithPath = selectedTargetField!!.copy().also { it.path = sourcePath }
 
         val mappingLogic = mappingLogicText.text
         val packageName = packageNameProperty.value

@@ -42,10 +42,10 @@ class DtoModel {
 
     constructor(dtoModel: DtoModel) : this(
         name = dtoModel.name,
-        fields = dtoModel.fields.map { Field(it) },
+        fields = dtoModel.fields.map { it.copy() },
         packageName = dtoModel.packageName,
         isTopLevel = dtoModel.isTopLevel,
-        parentField = dtoModel.parentField?.let { Field(it) }
+        parentField = dtoModel.parentField?.copy()
     )
 
     // Метод для рекурсивного получения всех полей (включая вложенные)
