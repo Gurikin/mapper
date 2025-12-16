@@ -102,6 +102,19 @@ class MainController : Controller() {
         }
     }
 
+    fun updateMappingLogic(mapping: FieldMapping) {
+        // Находим и обновляем маппинг в списке
+        val index = currentMappings.indexOfFirst {
+            it.sourceField?.getFullPath() == mapping.sourceField?.getFullPath() &&
+                    it.targetField?.getFullPath() == mapping.targetField?.getFullPath()
+        }
+
+        if (index != -1) {
+            currentMappings[index].mappingLogic = mapping.mappingLogic
+            currentMappingModels[index].mappingLogic = mapping.mappingLogic
+        }
+    }
+
     fun removeMapping(mapping: FieldMapping) {
         currentMappings.remove(mapping)
         currentMappingModels.remove(mapping)
