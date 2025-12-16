@@ -87,8 +87,10 @@ class MainView : View("Генератор мапперов DTO") {
         }
 
         center = splitpane {
+            setDividerPositions(0.25, 0.75)
             // Левая панель - целевое DTO
             vbox {
+                minWidth = 200.0
                 label("Целевое DTO (куда маппить)")
                 targetTree = treeview<Field> {
                     // Создаем корневой элемент с заголовком
@@ -135,6 +137,7 @@ class MainView : View("Генератор мапперов DTO") {
 
             // Центральная панель - управление маппингом
             vbox {
+                minWidth = 400.0
                 // Используем binding для текста
                 sourceFieldText = SimpleStringProperty("Не выбрано")
                 targetFieldText = SimpleStringProperty("Не выбрано")
@@ -189,6 +192,7 @@ class MainView : View("Генератор мапперов DTO") {
 
             // Правая панель - исходное DTO
             vbox {
+                minWidth = 200.0
                 label("Исходное DTO (откуда маппить)")
                 sourceTree = treeview<Field> {
                     // Создаем корневой элемент с заголовком
