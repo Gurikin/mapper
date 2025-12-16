@@ -6,11 +6,11 @@ import tornadofx.getValue
 import tornadofx.setValue
 
 class FieldMapping {
-    val sourceFieldProperty = SimpleObjectProperty<Field?>()
-    var sourceField by sourceFieldProperty
+    val sourceFieldProperty = SimpleObjectProperty<Field>()
+    var sourceField: Field by sourceFieldProperty
 
-    val targetFieldProperty = SimpleObjectProperty<Field?>()
-    var targetField by targetFieldProperty
+    val targetFieldProperty = SimpleObjectProperty<Field>()
+    var targetField: Field by targetFieldProperty
 
     val mappingLogicProperty = SimpleStringProperty("")
     var mappingLogic: String by mappingLogicProperty
@@ -24,8 +24,8 @@ class FieldMapping {
     var targetPath: String by targetPathProperty
 
     constructor(
-        sourceField: Field? = null,
-        targetField: Field? = null,
+        sourceField: Field,
+        targetField: Field,
         mappingLogic: String = "",
         sourcePath: String = "",
         targetPath: String = ""
@@ -38,8 +38,8 @@ class FieldMapping {
     }
 
     constructor(mapping: FieldMapping) : this(
-        sourceField = mapping.sourceField?.let { Field(it) },
-        targetField = mapping.targetField?.let { Field(it) },
+        sourceField = Field(mapping.sourceField),
+        targetField = Field(mapping.targetField),
         mappingLogic = mapping.mappingLogic,
         sourcePath = mapping.sourcePath,
         targetPath = mapping.targetPath
@@ -47,17 +47,16 @@ class FieldMapping {
 
     // Метод для валидации маппинга
     fun isValid(): Boolean {
-        return sourceField != null && targetField != null &&
-                sourcePath.isNotEmpty() && targetPath.isNotEmpty()
+        return sourcePath.isNotEmpty() && targetPath.isNotEmpty()
     }
 
     // Метод для получения отображаемого имени исходного поля
     fun getSourceDisplayName(): String {
-        return sourceField?.let { "${it.getFullPath()}: ${it.type}" } ?: ""
+        return sourceField.let { "${it.getFullPath()}: ${it.type}" }
     }
 
     // Метод для получения отображаемого имени целевого поля
     fun getTargetDisplayName(): String {
-        return targetField?.let { "${it.getFullPath()}: ${it.type}" } ?: ""
+        return targetField.let { "${it.getFullPath()}: ${it.type}" }
     }
 }

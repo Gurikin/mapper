@@ -6,6 +6,7 @@ import io.swagger.v3.parser.OpenAPIV3Parser
 import org.gurikin.model.DtoModel
 import org.gurikin.model.Field
 import java.io.File
+import javafx.*
 
 class OpenApiParser {
     // Вспомогательный класс для информации о типе
