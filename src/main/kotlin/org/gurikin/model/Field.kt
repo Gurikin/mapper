@@ -13,11 +13,11 @@ class Field {
     var type: String by typeProperty
 
     val complexProperty = SimpleBooleanProperty(false)
-    var complex by complexProperty
+    var complex: Boolean by complexProperty
 
     // Новое поле: вложенный DTO для сложных типов
     val nestedDtoProperty = SimpleObjectProperty<DtoModel?>()
-    var nestedDto by nestedDtoProperty
+    var nestedDto: DtoModel? by nestedDtoProperty
 
     // Новое поле: путь до поля (например, "user.address.city")
     val pathProperty = SimpleStringProperty()

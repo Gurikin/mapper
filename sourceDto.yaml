@@ -32,3 +32,23 @@ components:
           type: integer
         nestedMessageField2:
           type: string
+    NotifyMessage:
+      type: object
+      required:
+        - notifyId
+        - rawData
+      properties:
+        notifyId:
+          type: number
+          format: i64
+        message:
+          type: string
+        rawData:
+          $ref: '#/components/schemas/NestedNotifyDto'
+    NestedNotifyDto:
+      properties:
+        notifyField1:
+          type: string
+          format: date
+        isNeedSomething:
+          type: boolean

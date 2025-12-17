@@ -24,6 +24,7 @@
         <mapstruct.version>1.6.3</mapstruct.version>
         <javafx.version>21.0.2</javafx.version>
         <junit.version>6.0.1</junit.version>
+        <main.class>org.gurikin.MapperGeneratorApp</main.class>
     </properties>
 
     <dependencies>
@@ -97,6 +98,21 @@
             <version>${javafx.version}</version>
         </dependency>
         <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-base</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-web</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-media</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
             <groupId>io.swagger.parser.v3</groupId>
             <artifactId>swagger-parser-v3</artifactId>
             <version>2.1.35</version>
@@ -150,8 +166,8 @@
 
                     <pluginOptions>
                         <!-- Each annotation is placed on its own line -->
-                        <option>all-open:annotation=com.my.Annotation</option>
-                        <option>all-open:annotation=com.their.AnotherAnnotation</option>
+<!--                        <option>all-open:annotation=com.my.Annotation</option>-->
+<!--                        <option>all-open:annotation=com.their.AnotherAnnotation</option>-->
                     </pluginOptions>
                 </configuration>
                 <dependencies>
@@ -193,7 +209,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.4.1</version>
+                <version>3.5.0</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -201,11 +217,25 @@
                             <goal>shade</goal>
                         </goals>
                         <configuration>
+                            <mainClass>org.gurikin.MapperGeneratorAppKt</mainClass>
+                            <!-- 1. Указываем главный класс -->
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>org.gurikin.MapperGeneratorApp</mainClass>
+                                    <mainClass>org.gurikin.MapperGeneratorAppKt</mainClass>
+                                </transformer>
+                                <!-- 2. Критически важно для JavaFX: объединяем файлы конфигураций модулей -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                    <resource>META-INF/spring.handlers</resource>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                    <resource>META-INF/spring.schemas</resource>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                    <resource>META-INF/module-info.class</resource>
                                 </transformer>
                             </transformers>
+                            <!-- 3. Исключаем подписи и нативные файлы из финального JAR -->
                             <filters>
                                 <filter>
                                     <artifact>*:*</artifact>
@@ -213,9 +243,32 @@
                                         <exclude>META-INF/*.SF</exclude>
                                         <exclude>META-INF/*.DSA</exclude>
                                         <exclude>META-INF/*.RSA</exclude>
+                                        <!-- НЕ исключаем module-info.class, он важен для JavaFX в fat-jar -->
                                     </excludes>
                                 </filter>
                             </filters>
+                            <!-- 4. Отключаем создание сокращенного pom -->
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                            <excludeArtifactIds>mapper</excludeArtifactIds>
                         </configuration>
                     </execution>
                 </executions>

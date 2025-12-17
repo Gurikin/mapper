@@ -20,11 +20,11 @@ class DtoModel {
 
     // Новое поле: флаг, указывающий, является ли DTO корневым
     val isTopLevelProperty = SimpleBooleanProperty(true)
-    var isTopLevel by isTopLevelProperty
+    var isTopLevel: Boolean by isTopLevelProperty
 
     // Новое поле: ссылка на родительское поле (для вложенных DTO)
     val parentFieldProperty = SimpleObjectProperty<Field?>()
-    var parentField by parentFieldProperty
+    var parentField: Field? by parentFieldProperty
 
     constructor(
         name: String = "",

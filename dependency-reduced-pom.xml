@@ -42,10 +42,7 @@
           <compilerPlugins>
             <plugin>all-open</plugin>
           </compilerPlugins>
-          <pluginOptions>
-            <option>all-open:annotation=com.my.Annotation</option>
-            <option>all-open:annotation=com.their.AnotherAnnotation</option>
-          </pluginOptions>
+          <pluginOptions />
         </configuration>
       </plugin>
       <plugin>
@@ -74,7 +71,7 @@
       </plugin>
       <plugin>
         <artifactId>maven-shade-plugin</artifactId>
-        <version>3.4.1</version>
+        <version>3.5.0</version>
         <executions>
           <execution>
             <phase>package</phase>
@@ -158,16 +155,17 @@
     </dependency>
   </dependencies>
   <properties>
-    <maven.compiler.target>21</maven.compiler.target>
-    <kotlin.code.style>official</kotlin.code.style>
+    <main.class>org.gurikin.MapperGeneratorApp</main.class>
     <kotlin.version>2.1.21</kotlin.version>
     <maven.compiler.source>21</maven.compiler.source>
+    <jackson.version>2.15.2</jackson.version>
+    <maven.compiler.target>21</maven.compiler.target>
+    <kotlin.code.style>official</kotlin.code.style>
     <poi.version>5.4.0</poi.version>
     <mapstruct.version>1.6.3</mapstruct.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <javafx.version>21.0.2</javafx.version>
     <junit.version>6.0.1</junit.version>
-    <jackson.version>2.15.2</jackson.version>
     <tornadofx.version>1.7.20</tornadofx.version>
   </properties>
 </project>

@@ -9,7 +9,7 @@ data class SavedField(
     val required: Boolean? = false,
 )
 
-fun SavedField.toField() =
+fun SavedField.toField(): Field =
     Field(
         name = this.name,
         type = this.type,
@@ -19,7 +19,7 @@ fun SavedField.toField() =
         required = this.required,
     )
 
-fun Field.toSavedField() =
+fun Field.toSavedField(): SavedField =
     SavedField(
         name = this.name,
         type = this.type,
