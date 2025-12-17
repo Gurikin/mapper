@@ -475,7 +475,7 @@ class MainView : View("Генератор мапперов DTO") {
         // Создаем копии полей с обновленными путями
         val sourceWithPath = selectedSourceField!!.copy().also { it.path = sourcePath }
 
-        val targetWithPath = selectedTargetField!!.copy().also { it.path = sourcePath }
+        val targetWithPath = selectedTargetField!!.copy().also { it.path = targetPath }
 
         val mappingLogic = mappingLogicText.text
         val packageName = packageNameProperty.value
