@@ -11,6 +11,8 @@ if not exist "dist" mkdir dist
 
 echo Копирование исполняемого JAR...
 copy target\mapper-1.0-SNAPSHOT.jar dist\
+mkdir "dist\lib" 2>nul >nul
+copy "target\lib\*.*" "dist\lib\"
 
 echo Создание BAT файла для запуска...
 echo @echo off > dist\run.bat
