@@ -12,6 +12,7 @@ mkdir -p dist
 
 echo "Копирование исполняемого JAR..."
 cp target/mapper-1.0-SNAPSHOT.jar dist/
+cp target/lib dist/ -r
 
 echo "Создание скрипта для запуска..."
 cat > dist/run.sh << 'EOF'
