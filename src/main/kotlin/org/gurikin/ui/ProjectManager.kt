@@ -35,26 +35,6 @@ class ProjectManager : Controller() {
             targetDto = targetDto.toSavedDtoModel(),
             packageName = packageName,
             mappings = mappings.map { it.toSavedFieldMapping() }
-//                SavedFieldMapping(
-//                    targetField = SavedField(
-//                        name = it.targetField.name,
-//                        type = it.targetField.type,
-//                        complex = it.targetField.complex,
-//                        required = it.targetField.required,
-//                        nestedDto = it.targetField.nestedDto
-//                    ),
-//                    sourceField = SavedField(
-//                        name = it.sourceField.name,
-//                        type = it.sourceField.type,
-//                        complex = it.sourceField.complex,
-//                        required = it.sourceField.required,
-//                        nestedDto = it.sourceField.nestedDto
-//                    ),
-//                    mappingLogic = it.mappingLogic,
-//                    sourcePath = it.sourcePath,
-//                    targetPath = it.targetPath
-//                )
-//            }
         )
         val initDir = File(INIT_DIR)
         if (!initDir.exists()) {

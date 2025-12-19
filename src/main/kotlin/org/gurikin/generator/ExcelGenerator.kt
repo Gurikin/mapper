@@ -42,7 +42,7 @@ class ExcelGenerator {
         }
 
         // Сохраняем файл
-        val fileName = "${project.projectName}_mapping.xlsx"
+        val fileName = project.xlsFileName ?: "${project.projectName}_mapping.xlsx"
         FileOutputStream(fileName).use { output ->
             workbook.write(output)
         }

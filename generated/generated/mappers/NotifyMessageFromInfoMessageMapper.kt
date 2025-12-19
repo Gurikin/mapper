@@ -4,7 +4,6 @@ import org.mapstruct.Mapper
 import org.mapstruct.Mapping
 import org.mapstruct.Named
 import org.springframework.stereotype.Component
-
 @Mapper(componentModel = "spring")
 @Component
 interface NotifyMessageFromInfoMessageMapper : ImmutableMapper<InfoMessage, NotifyMessage> {
@@ -13,14 +12,9 @@ interface NotifyMessageFromInfoMessageMapper : ImmutableMapper<InfoMessage, Noti
     @Mapping(target = "message", source = "message")
     @Mapping(target = "rawData", source = "nest")
     override fun map(source: InfoMessage?): NotifyMessage?
-
     @Mapping(target = "nestedNotifyDtoId", ignore = true)
     @Mapping(target = "notifyField1", source = "nestedMessageField1")
-    @Mapping(
-        target = "isNeedSomething",
-        source = "nestedMessageField2",
-        qualifiedByName = "RawDataIsNeedSomethingFromNestNestedMessageField2"
-    )
+    @Mapping(target = "isNeedSomething", source = "nestedMessageField2", qualifiedByName = "RawDataIsNeedSomethingFromNestNestedMessageField2")
     fun rawDataFromnest(source: NestedMessageDto?): NestedNotifyDto?
 
     @Named("RawDataIsNeedSomethingFromNestNestedMessageField2")

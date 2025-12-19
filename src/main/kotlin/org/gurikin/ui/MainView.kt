@@ -13,6 +13,7 @@ import javafx.stage.FileChooser
 import org.gurikin.model.Field
 import org.gurikin.model.FieldMapping
 import org.gurikin.model.copy
+import tornadofx.FileChooserMode
 import tornadofx.SmartResize
 import tornadofx.View
 import tornadofx.action
@@ -78,6 +79,9 @@ class MainView : View("Генератор мапперов DTO") {
             menu("Генерация") {
                 item("Сформировать мапперы") {
                     action { generateMappers() }
+                }
+                item("Сформировать мапперы с выбором файлов") {
+                    action { generateMappersWithPath() }
                 }
             }
         }
@@ -542,5 +546,16 @@ class MainView : View("Генератор мапперов DTO") {
     private fun generateMappers() {
         controller.packageName = packageNameProperty.value
         controller.generateMappers()
+    }
+
+    private fun generateMappersWithPath() {
+        chooseFile(
+            title = "Выберите excel файл для сохранения результата генерации",
+            filters = arrayOf(FileChooser.ExtensionFilter("XLSX files", "*.xlsx")),
+            mode = FileChooserMode.Save
+        ).firstOrNull()?.let { file ->
+            controller.packageName = packageNameProperty.value
+            controller.generateMappers(file.name)
+        }
     }
 }

@@ -121,7 +121,7 @@ class MainController : Controller() {
         currentMappingModels.remove(mapping)
     }
 
-    fun generateMappers() {
+    fun generateMappers(xlsFileName: String? = null) {
         if (sourceDto == null || targetDto == null) {
             error("Ошибка", "Загрузите оба DTO перед генерацией")
             return
@@ -132,7 +132,8 @@ class MainController : Controller() {
             sourceDto = this.sourceDto!!,
             targetDto = this.targetDto!!,
             fieldMappings = currentMappings.toList(),
-            packageName = packageName
+            packageName = packageName,
+            xlsFileName = xlsFileName,
         )
 
         try {

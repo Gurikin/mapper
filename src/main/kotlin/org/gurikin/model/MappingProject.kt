@@ -24,18 +24,23 @@ class MappingProject {
     val projectNameProperty = SimpleStringProperty("MappingProject")
     var projectName: String by projectNameProperty
 
+    val xlsFileNameProperty = SimpleStringProperty("MappingProject")
+    var xlsFileName: String? by xlsFileNameProperty
+
     constructor(
         sourceDto: DtoModel? = null,
         targetDto: DtoModel? = null,
         fieldMappings: List<FieldMapping> = emptyList(),
         packageName: String = "generated.mappers",
-        projectName: String = "MappingProject"
+        projectName: String = "MappingProject",
+        xlsFileName: String? = null,
     ) {
         this.sourceDto = sourceDto?.let { DtoModel(it) }
         this.targetDto = targetDto?.let { DtoModel(it) }
         this.fieldMappings = ObservableListWrapper<FieldMapping>(fieldMappings.map { FieldMapping(it) }.toMutableList())
         this.packageName = packageName
         this.projectName = projectName
+        this.xlsFileName = xlsFileName
     }
 
     constructor(project: MappingProject) : this(
@@ -43,7 +48,8 @@ class MappingProject {
         targetDto = project.targetDto,
         fieldMappings = project.fieldMappings,
         packageName = project.packageName,
-        projectName = project.projectName
+        projectName = project.projectName,
+        xlsFileName = project.xlsFileName
     )
 
     // Метод для поиска всех вложенных DTO
