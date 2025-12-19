@@ -8,6 +8,7 @@ call mvn clean package
 echo.
 echo Создание директории для дистрибуции...
 if not exist "dist" mkdir dist
+if not exist "dist\saved" mkdir "dist\saved"
 
 echo Копирование исполняемого JAR...
 copy target\mapper-1.0-SNAPSHOT.jar dist\

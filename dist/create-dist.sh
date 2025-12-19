@@ -8,7 +8,7 @@ mvn clean package
 
 echo ""
 echo "Создание директории для дистрибуции..."
-mkdir -p dist
+mkdir -p dist/saved
 
 echo "Копирование исполняемого JAR..."
 cp target/mapper-1.0-SNAPSHOT.jar dist/
