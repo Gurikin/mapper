@@ -2,8 +2,8 @@ package org.gurikin.model
 
 // Модель для сохранения проекта
 data class SavedProject(
-    val mappings: List<FieldMapping>,
+    val mappings: List<SavedFieldMapping>,
     val packageName: String,
-    val sourceDto: DtoModel,
-    val targetDto: DtoModel
+    val sourceDto: SavedDtoModel,
+    val targetDto: SavedDtoModel
 )

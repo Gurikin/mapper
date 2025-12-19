@@ -1,2 +1,6 @@
 .idea/
 target/
+dist/saved/
+dist/generated/
+dist/classes/
+dist/lib/

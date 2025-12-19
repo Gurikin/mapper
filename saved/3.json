@@ -1,0 +1,266 @@
+{
+  "mappings": [
+    {
+      "sourceField": {
+        "name": "code",
+        "type": "integer",
+        "complex": false,
+        "nestedDto": null,
+        "path": "code",
+        "required": true
+      },
+      "targetField": {
+        "name": "notifyId",
+        "type": "number",
+        "complex": false,
+        "nestedDto": null,
+        "path": "code",
+        "required": true
+      },
+      "mappingLogic": "",
+      "sourcePath": "code",
+      "targetPath": "notifyId"
+    },
+    {
+      "sourceField": {
+        "name": "message",
+        "type": "string",
+        "complex": false,
+        "nestedDto": null,
+        "path": "message",
+        "required": true
+      },
+      "targetField": {
+        "name": "message",
+        "type": "string",
+        "complex": false,
+        "nestedDto": null,
+        "path": "message",
+        "required": false
+      },
+      "mappingLogic": "",
+      "sourcePath": "message",
+      "targetPath": "message"
+    },
+    {
+      "sourceField": {
+        "name": "nest",
+        "type": "NestedMessageDto",
+        "complex": true,
+        "nestedDto": {
+          "name": "NestedMessageDto",
+          "fields": [
+            {
+              "name": "nestedMessageField1",
+              "type": "integer",
+              "complex": false,
+              "nestedDto": null,
+              "path": "nestedMessageField1",
+              "required": false
+            },
+            {
+              "name": "nestedMessageField2",
+              "type": "string",
+              "complex": false,
+              "nestedDto": null,
+              "path": "nestedMessageField2",
+              "required": false
+            }
+          ],
+          "packageName": "",
+          "isTopLevel": false,
+          "parentField": null
+        },
+        "path": "nest",
+        "required": false
+      },
+      "targetField": {
+        "name": "rawData",
+        "type": "NestedNotifyDto",
+        "complex": true,
+        "nestedDto": {
+          "name": "NestedNotifyDto",
+          "fields": [
+            {
+              "name": "notifyField1",
+              "type": "string",
+              "complex": false,
+              "nestedDto": null,
+              "path": "notifyField1",
+              "required": false
+            },
+            {
+              "name": "isNeedSomething",
+              "type": "boolean",
+              "complex": false,
+              "nestedDto": null,
+              "path": "isNeedSomething",
+              "required": false
+            }
+          ],
+          "packageName": "",
+          "isTopLevel": false,
+          "parentField": null
+        },
+        "path": "nest",
+        "required": true
+      },
+      "mappingLogic": "",
+      "sourcePath": "nest",
+      "targetPath": "rawData"
+    },
+    {
+      "sourceField": {
+        "name": "nestedMessageField1",
+        "type": "integer",
+        "complex": false,
+        "nestedDto": null,
+        "path": "nest.nestedMessageField1",
+        "required": false
+      },
+      "targetField": {
+        "name": "notifyField1",
+        "type": "string",
+        "complex": false,
+        "nestedDto": null,
+        "path": "rawData.notifyField1",
+        "required": false
+      },
+      "mappingLogic": "Дополнительная логика nestedMessageField1 -> notifyField1",
+      "sourcePath": "nest.nestedMessageField1",
+      "targetPath": "rawData.notifyField1"
+    },
+    {
+      "sourceField": {
+        "name": "nestedMessageField2",
+        "type": "string",
+        "complex": false,
+        "nestedDto": null,
+        "path": "nest.nestedMessageField2",
+        "required": false
+      },
+      "targetField": {
+        "name": "isNeedSomething",
+        "type": "boolean",
+        "complex": false,
+        "nestedDto": null,
+        "path": "rawData.isNeedSomething",
+        "required": false
+      },
+      "mappingLogic": "Дополнительная логика isNeedSomething -> nestedMessageField2",
+      "sourcePath": "nest.nestedMessageField2",
+      "targetPath": "rawData.isNeedSomething"
+    }
+  ],
+  "packageName": "generated.mappers",
+  "sourceDto": {
+    "name": "InfoMessage",
+    "fields": [
+      {
+        "name": "code",
+        "type": "integer",
+        "complex": false,
+        "nestedDto": null,
+        "path": "code",
+        "required": true
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "complex": false,
+        "nestedDto": null,
+        "path": "message",
+        "required": true
+      },
+      {
+        "name": "nest",
+        "type": "NestedMessageDto",
+        "complex": true,
+        "nestedDto": {
+          "name": "NestedMessageDto",
+          "fields": [
+            {
+              "name": "nestedMessageField1",
+              "type": "integer",
+              "complex": false,
+              "nestedDto": null,
+              "path": "nestedMessageField1",
+              "required": false
+            },
+            {
+              "name": "nestedMessageField2",
+              "type": "string",
+              "complex": false,
+              "nestedDto": null,
+              "path": "nestedMessageField2",
+              "required": false
+            }
+          ],
+          "packageName": "",
+          "isTopLevel": false,
+          "parentField": null
+        },
+        "path": "nest",
+        "required": false
+      }
+    ],
+    "packageName": "",
+    "isTopLevel": true,
+    "parentField": null
+  },
+  "targetDto": {
+    "name": "NotifyMessage",
+    "fields": [
+      {
+        "name": "notifyId",
+        "type": "number",
+        "complex": false,
+        "nestedDto": null,
+        "path": "notifyId",
+        "required": true
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "complex": false,
+        "nestedDto": null,
+        "path": "message",
+        "required": false
+      },
+      {
+        "name": "rawData",
+        "type": "NestedNotifyDto",
+        "complex": true,
+        "nestedDto": {
+          "name": "NestedNotifyDto",
+          "fields": [
+            {
+              "name": "notifyField1",
+              "type": "string",
+              "complex": false,
+              "nestedDto": null,
+              "path": "notifyField1",
+              "required": false
+            },
+            {
+              "name": "isNeedSomething",
+              "type": "boolean",
+              "complex": false,
+              "nestedDto": null,
+              "path": "isNeedSomething",
+              "required": false
+            }
+          ],
+          "packageName": "",
+          "isTopLevel": false,
+          "parentField": null
+        },
+        "path": "rawData",
+        "required": true
+      }
+    ],
+    "packageName": "",
+    "isTopLevel": true,
+    "parentField": null
+  }
+}

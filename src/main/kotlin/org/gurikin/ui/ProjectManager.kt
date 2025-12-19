@@ -6,10 +6,13 @@ import com.fasterxml.jackson.module.kotlin.readValue
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import javafx.stage.FileChooser
 import org.gurikin.model.DtoModel
-import org.gurikin.model.Field
 import org.gurikin.model.FieldMapping
 import org.gurikin.model.MappingProject
 import org.gurikin.model.SavedProject
+import org.gurikin.model.toDtoModel
+import org.gurikin.model.toFieldMapping
+import org.gurikin.model.toSavedDtoModel
+import org.gurikin.model.toSavedFieldMapping
 import tornadofx.Controller
 import tornadofx.FileChooserMode
 import tornadofx.chooseFile
@@ -21,30 +24,19 @@ import java.io.FileNotFoundException
 class ProjectManager : Controller() {
     private val objectMapper = ObjectMapper().registerKotlinModule()
 
-    fun saveProject(sourceDto: DtoModel, targetDto: DtoModel, mappings: List<FieldMapping>) {
+    fun saveProject(
+        sourceDto: DtoModel,
+        targetDto: DtoModel,
+        mappings: List<FieldMapping>,
+        packageName: String
+    ) {
         val savedProject = SavedProject(
-            sourceDto = sourceDto,
-            targetDto = targetDto,
-            packageName = sourceDto.packageName,
-            mappings = mappings.map {
-                FieldMapping(
-                    targetField = Field(
-                        name = it.targetField.name,
-                        type = it.targetField.type,
-                        complex = it.targetField.complex,
-                        nestedDto = it.targetField.nestedDto
-                    ),
-                    sourceField = Field(
-                        name = it.sourceField.name,
-                        type = it.sourceField.type,
-                        complex = it.sourceField.complex,
-                        nestedDto = it.sourceField.nestedDto
-                    ),
-                    mappingLogic = it.mappingLogic
-                )
-            }
+            sourceDto = sourceDto.toSavedDtoModel(),
+            targetDto = targetDto.toSavedDtoModel(),
+            packageName = packageName,
+            mappings = mappings.map { it.toSavedFieldMapping() }
         )
-        val initDir: File = File(INIT_DIR)
+        val initDir = File(INIT_DIR)
         if (!initDir.exists()) {
             initDir.mkdir()
         }
@@ -70,7 +62,7 @@ class ProjectManager : Controller() {
 
 
     fun loadProject(): MappingProject? {
-        val initDir: File = File(INIT_DIR)
+        val initDir = File(INIT_DIR)
         if (!initDir.exists()) {
             throw FileNotFoundException("Путь для загрузки файла не корректный")
         }
@@ -84,10 +76,10 @@ class ProjectManager : Controller() {
                 val savedProject = objectMapper.readValue<SavedProject>(file)
                 println("File $file loaded successful")
                 val mappingProject = MappingProject(
-                    sourceDto = savedProject.sourceDto,
-                    targetDto = savedProject.targetDto,
-                    fieldMappings = savedProject.mappings,
-                    packageName = "org.gurikin",
+                    sourceDto = savedProject.sourceDto.toDtoModel(),
+                    targetDto = savedProject.targetDto.toDtoModel(),
+                    fieldMappings = savedProject.mappings.map { it.toFieldMapping() },
+                    packageName = savedProject.packageName,
                     projectName = file.nameWithoutExtension
                 )
                 mappingProject
