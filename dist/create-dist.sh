@@ -10,6 +10,9 @@ echo ""
 echo "Создание директории для дистрибуции..."
 mkdir -p dist/saved
 
+echo "Копирование лицензии..."
+cp target/classes/LICENSE dist/
+
 echo "Копирование исполняемого JAR..."
 cp target/mapper-1.0-SNAPSHOT.jar dist/
 cp target/lib dist/ -r
